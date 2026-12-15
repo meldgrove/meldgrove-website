@@ -1,14 +1,9 @@
-.guide {
-  background: radial-gradient(ellipse at 38% 34%, #f2eee0, #ded9c8);
-  color: #183d33;
-}
 .spread {
-  position: absolute;
+  position: relative;
   isolation: isolate;
-  left: 6%;
-  top: 17%;
+  margin: auto;
   width: 88%;
-  height: 68%;
+  height: 43.52cqw;
   background: #fffae9;
   border-radius: 0.6cqw 0.6cqw 0.33cqw 0.33cqw;
   box-shadow:
@@ -45,7 +40,7 @@
 .foliohead {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: 38%;
+  height: 100%;
   align-items: center;
 }
 .guide h1 {
@@ -58,13 +53,11 @@
   font-weight: 400;
 }
 .foliohead p {
-  font-size: clamp(14.5px, 1.8cqw, 28px);
-  line-height: 1.37;
   letter-spacing: -0.025em;
-  padding: 0 13% 0 11%;
 }
 .view {
-  height: 62%;
+  height: 57%;
+  background: url(/valley.webp) 50% 53% / cover;
   overflow: hidden;
   border-radius: 0 0 0.25cqw 0.25cqw;
 }
@@ -104,20 +97,16 @@
   pointer-events: none;
   transform-origin: left center;
 }
-.guide footer {
-  position: absolute;
-  bottom: 2.35%;
-  left: 5.7%;
-  right: 5.7%;
-  display: flex;
+.guide .paging {
+  margin: 3.2cqw 5.7% 0;
+  display: grid;
   align-items: center;
-  justify-content: space-between;
 }
 .pagecount {
   display: flex;
 }
 .pagebtn {
-  width: clamp(26px, 3cqw, 42px);
+  width: clamp(22px, 3.2cqw, 44px);
   height: 36px;
 }
 .pagebtn:before {
@@ -133,9 +122,7 @@
 }
 @container (max-width:620px) {
   .spread {
-    top: 14%;
-    height: 73%;
-    left: 7.5%;
+    height: clamp(450px, 117cqw, 690px);
     width: 85%;
   }
   .gutter {
@@ -150,29 +137,21 @@
     flex-direction: column;
     justify-content: center;
     align-items: start;
-    height: 48%;
     gap: 3.5cqw;
   }
   .guide h1 {
     font-size: 8.36cqw;
     padding: 0 6%;
   }
-  .foliohead p {
-    font-size: clamp(14px, 4.07cqw, 21px);
-    line-height: 1.32;
-    padding: 0 8% 0 6%;
-  }
+
   .view {
-    height: 52%;
+    background-position: var(--pos, 36%) 50%;
   }
   .view canvas {
-    object-position: var(--pos, 34%) 50%;
+    object-position: var(--pos, 36%) 50%;
   }
   .leaf {
     left: 0;
-  }
-  .guide footer {
-    bottom: 2%;
   }
 }
 @container (min-width:621px) {
@@ -187,14 +166,12 @@
 
 /* Thesis */
 .guide {
-  height: clamp(532px, 64cqw, 996px);
+  padding-block: clamp(24px, 3cqw, 44px) clamp(24px, 2.3cqw, 38px);
 }
-.guide .foliohead {
+.pagecopy {
   height: 43%;
 }
-.guide .view {
-  height: 57%;
-}
+
 .guide .foliohead h1 {
   font-size: 4.02cqw;
   line-height: 1.04;
@@ -208,11 +185,7 @@
   margin: 0 0 1.24cqw 9%;
   color: #526657;
 }
-.guide .foliohead p {
-  font-size: clamp(14px, 1.54cqw, 24px);
-  padding-right: 10%;
-  line-height: 1.43;
-}
+
 .guide .leaf.back {
   inset: 0 50% 0 0;
 }
@@ -235,6 +208,9 @@
 .paging .mode {
   justify-self: start;
 }
+.prior:not([href]) {
+  visibility: hidden;
+}
 .prior {
   font-size: 1.3em;
   min-width: 28px;
@@ -245,21 +221,19 @@
 .pagebtn[aria-current="page"]:before {
   background: #bc4820;
 }
-.guide.reading {
-  height: auto;
-  padding: clamp(100px, 12cqw, 187px) 6% 6%;
-}
-#longread {
+
+#read {
   margin: auto;
-  max-width: 42em;
-  padding: 6cqw;
+  width: 90%;
+  max-width: 43.5em;
+  padding: 4.15em 5.2em;
   background: #fff9e8;
   box-shadow:
     0 1px #b6aa89,
     0 0.38cqw #f4edd4,
     0 0.7cqw #173d32,
     0.6cqw 1cqw 3cqw #53442733;
-  font-size: clamp(17px, 1.63cqw, 26px);
+  font-size: clamp(17px, 1.53cqw, 24px);
 }
 .readnav {
   display: flex;
@@ -269,33 +243,13 @@
   border-bottom: 1px solid #1234;
   padding-bottom: 1.3em;
 }
-#longread h1,
-#longread h2 {
+#read h1 {
   padding: 0;
-  margin: 1.35em 0 0.45em;
-  font: 400 1.86em/1.05 var(--serif);
+  font: 400 2.65em/1.05 var(--serif);
   letter-spacing: -0.043em;
-}
-#longread h1 {
-  font-size: 2.5em;
-  margin-top: 0.85em;
-}
-#longread p {
-  line-height: 1.54;
-  letter-spacing: -0.01em;
-}
-#longread .next {
-  margin-top: 2em;
-  border-bottom: 1px solid currentColor;
+  margin: 0 0 0.76em;
 }
 @container (max-width:620px) {
-  .guide {
-    height: clamp(617px, 166cqw, 895px);
-  }
-  .guide .foliohead {
-    height: 55%;
-    gap: 3.75cqw;
-  }
   .guide .foliohead h1 {
     font-size: 8.33cqw;
     padding: 0 0 0 6%;
@@ -309,25 +263,14 @@
     font-size: clamp(10px, 2.77cqw, 14px);
     margin: 0 0 2.8cqw 6%;
   }
-  .guide .foliohead p {
-    font-size: clamp(14px, 3.98cqw, 21px);
-    line-height: 1.35;
-    padding: 0 6%;
-  }
-  .guide .view {
-    height: 45%;
-  }
-  .guide .spread {
-    height: 70%;
-    top: 14%;
-  }
+
   .guide .leaf.back {
     inset: 0;
   }
-  .guide footer {
-    bottom: 1.9%;
+  .guide .paging {
+    margin-top: 5.5cqw;
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: 1fr auto;
     grid-template-rows: auto auto;
     font-size: clamp(13px, 3.85cqw, 18px);
   }
@@ -337,7 +280,7 @@
     justify-self: center;
   }
   .guide .pagebtn {
-    width: 7.5cqw;
+    width: 7.8cqw;
     min-height: 26px;
     height: 7.5cqw;
   }
@@ -348,70 +291,13 @@
   .turns {
     gap: 0.6em;
   }
-  .guide.reading {
-    padding: 23cqw 4.5% 7%;
-  }
-  #longread {
-    padding: 7cqw;
-    font-size: clamp(15px, 4.35cqw, 19px);
-  }
-  #longread h1 {
-    font-size: 2.15em;
-  }
 }
-@container (max-width:360px) {
-  .guide .foliohead {
-    height: 60%;
-  }
-  .guide .view {
-    height: 40%;
-  }
-  .guide .spread {
-    top: 13%;
-    height: 72%;
-  }
-}
-
-.guide .paging {
-  display: grid;
-  padding: 0;
-  gap: 0;
-  align-items: center;
-}
-.guide .pagebtn {
-  width: clamp(23px, 3cqw, 42px);
-}
-.full body[data-page="thesis"] {
-  background: radial-gradient(ellipse at 38% 34%, #f2eee0, #ded9c8);
-}
-
-.full .site.guide {
-  background: none;
-}
-.full .guide .surface {
-  position: fixed;
-  opacity: 0.1;
-}
-@container (max-width:620px) {
-  .guide .paging {
-    grid-template-columns: 1fr auto;
-  }
-  .guide .pagebtn {
-    width: 7.5cqw;
-  }
-}
-@container (min-width:621px) and (max-width:680px) {
-  .guide .foliohead p {
-    font-size: 13.6px;
-  }
-}
-
 /* The same letter, one spread at a time or uninterrupted. */
 .lettercopy p + p {
   margin-top: 0.7em;
 }
 .lettercopy .signed,
-#longread .signed {
+#read .signed {
   font-family: var(--serif);
   font-style: italic;
   color: #145d52;
@@ -426,7 +312,7 @@
   font-size: 3.26cqw;
 }
 .guide .foliohead h1 i,
-#longread i {
+#read i {
   color: #145d52;
 }
 .guide .lettercopy p {
@@ -443,33 +329,23 @@
   font-size: 1.26em;
   line-height: 1.02;
 }
-.guide .pagebtn {
-  width: clamp(22px, 3.2cqw, 44px);
-}
-#longread {
-  max-width: 43.5em;
-  font-size: clamp(17px, 1.53cqw, 24px);
-  padding: 4.15em 5.2em;
-}
-#longread .letter {
+
+#read .letter {
   margin: 2.6em auto 2.45em;
 }
-#longread .letter h1 {
-  font-size: 2.65em;
-  margin: 0 0 0.76em;
-}
-#longread .letter p {
+
+#read .letter p {
   margin: 0 0 1.06em;
   line-height: 1.52;
   letter-spacing: -0.012em;
 }
-#longread .letter section:nth-child(3) .lead {
+#read .letter section:nth-child(3) .lead {
   font: 400 1.45em/1.26 var(--serif);
   letter-spacing: -0.025em;
   color: #145d52;
   margin: 1.08em 0 0.78em;
 }
-#longread .letter .signed {
+#read .letter .signed {
   font: italic 1.51em/1.12 var(--serif);
   letter-spacing: -0.025em;
   margin-top: 1.08em;
@@ -482,15 +358,15 @@
   padding-top: 1.45em;
   font-size: 0.87em;
 }
-#longread a {
+#read a {
   min-height: 36px;
   font-weight: 510;
 }
 @container (max-width:850px) and (min-width:621px) {
-  .guide {
-    height: clamp(585px, 74cqw, 635px);
+  .spread {
+    height: clamp(400px, 50cqw, 432px);
   }
-  .guide .foliohead {
+  .pagecopy {
     height: 48%;
   }
   .guide .view {
@@ -502,7 +378,7 @@
   .guide .turns {
     gap: 0.65em;
   }
-  #longread {
+  #read {
     padding: 5.7cqw 7.7cqw;
   }
 }
@@ -521,27 +397,25 @@
   .guide .lettercopy p {
     line-height: 1.35;
   }
-  .guide {
-    height: clamp(650px, 167cqw, 980px);
+
+  .pagecopy {
+    height: 61%;
   }
   .guide .foliohead {
-    height: 61%;
     gap: 3.45cqw;
   }
   .guide .view {
     height: 39%;
   }
-  .guide .pagebtn {
-    width: 7.8cqw;
-  }
-  #longread {
+
+  #read {
     padding: 5.2cqw 6.4cqw;
     font-size: clamp(16px, 4.35cqw, 21px);
   }
-  #longread .letter {
+  #read .letter {
     margin: 1.85em auto;
   }
-  #longread .letter h1 {
+  #read .letter h1 {
     font-size: 2.13em;
   }
   .readnav,
@@ -557,11 +431,27 @@
   }
 }
 
-.readnav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* Each fragment points at real content, including before the scripts arrive. */
+.foliohead,
+#read {
+  scroll-margin-top: 100vh;
 }
-.view {
-  background: url(/valley.webp) center / cover;
+.foliohead:not(:first-child):not(:target),
+.pagecopy:has(:target) .foliohead:first-child:not(:target),
+.guide:has(#read:target) #leafview {
+  display: none;
+}
+@media (scripting: enabled) {
+  #read:not(:target) {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  #leafview,
+  .illustrated {
+    display: none;
+  }
+  .letterbottom {
+    justify-content: flex-end;
+  }
 }

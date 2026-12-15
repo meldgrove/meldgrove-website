@@ -422,23 +422,17 @@ function windowView() {
 }
 function evening() {
   const back =
-    defs(
-      grad("wall", ["#102e32", "#173c3d", "#214843"]) +
-        grad("skydusk", ["#ee7855", "#ffbd6a", "#f7a155"]) +
-        grad("table", ["#a54b2b", "#bf6738", "#703423"]),
-    ) +
-    r(0, 0, 1200, 530, fill("wall")) +
+    defs(grad("skydusk", ["#ee7855", "#ffbd6a", "#f7a155"]) + grad("table", ["#a54b2b", "#bf6738", "#703423"])) +
     windowView() +
     deskClock(1121, 146, 0.59);
   const desktop =
-    r(0, 499, 1200, 126, fill("table")) +
+    r(-2400, 499, 6000, 126, fill("table")) +
     repeat(73, () => {
       let x = rand() * 1210,
         y = 500 + rand() * 119;
       return line(x, y, x + 44 + rand() * 210, y + rand() * 2, "#ffd47d2e", 0.9 + rand() * 1.7);
     }) +
-    r(0, 615, 1200, 30, "#142d2c") +
-    r(0, 611, 1200, 6, "#5d3025");
+    r(-2400, 611, 6000, 6, "#5d3025");
   const items =
     ell(171, 543, 245, 13, "#6e292c88") +
     bookStack(41, 542, 200) +

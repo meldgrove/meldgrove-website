@@ -1,6 +1,6 @@
 # Meldgrove website
 
-The website has three static pages. The [homepage](src/home.js) tells the story of a bridge from first sketch to sunrise. [Thesis](src/thesis.json) is a letter in nine parts. [Apps](src/apps.json) presents six prototypes as books whose covers form a single landscape.
+The website has three illustrated pages and a shared header and footer. The [homepage](src/home.js) tells the story of a bridge from first sketch to sunrise. [Thesis](src/thesis.json) is a letter in nine parts. [Apps](src/apps.json) presents six prototypes as books whose covers form a single landscape.
 
 ## Local development
 
@@ -24,7 +24,7 @@ The tests use port 8788 by default. Set `PORT` to choose another port.
 
 ## Editing the site
 
-The build writes complete HTML for each page. The letter and app index work without JavaScript. Scripts in `public/scripts/` add page turns, animated illustrations and book navigation. Styles live in `src/styles/`.
+The build writes complete HTML for every view. CSS selects the requested chapter or app before scripts load. With JavaScript disabled, the full letter and app index are the defaults. [Imprint and privacy](src/legal.js) share the same contact details. Scripts in `public/scripts/` add page turns, animated illustrations and book navigation. Styles live in `src/styles/`.
 
 Use the original SVGs in [public/brand](public/brand) unchanged. The full Meldgrove logo and standalone mark may appear only in Evergreen (`#145D52`), black or white. Use white on dark backgrounds. Keep the whole logo a single color at full opacity, including in illustrations. App icons have their own colors.
 

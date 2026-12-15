@@ -1,10 +1,10 @@
 import { playPanorama, reduced, resetView } from "./valley.js";
 
 const guide = document.querySelector(".guide");
-const pages = [...guide.querySelectorAll("template")];
+const pages = [...guide.querySelectorAll(".foliohead")];
 const links = [...guide.querySelectorAll(".pagebtn")];
 const spread = guide.querySelector(".spread");
-const heading = guide.querySelector(".foliohead");
+const heading = guide.querySelector(".pagecopy");
 const leaf = guide.querySelector(".leaf");
 const prior = guide.querySelector(".prior");
 const advance = guide.querySelector(".advance");
@@ -38,8 +38,7 @@ function turn(back) {
 function selectedPage() {
   const hash = location.hash.slice(1);
   if (hash === "read") return 0;
-  const n = Number(hash);
-  return Number.isInteger(n) && n >= 1 && n <= pages.length ? n : 1;
+  return pages.findIndex((page) => page.id === hash) + 1 || 1;
 }
 
 function show(initial = false) {
@@ -47,17 +46,12 @@ function show(initial = false) {
   current = selectedPage();
   const reading = current === 0;
   stop();
-  guide.classList.toggle("reading", reading);
-  guide.querySelector("#leafview").hidden = reading;
-  guide.querySelector("#longread").hidden = !reading;
   document.title = current > 1 ? title + " · " + current : title;
   if (!initial && (!previous || reading)) resetView();
   if (reading) return;
 
   const page = pages[current - 1],
     { position, zoom, phase: finish } = page.dataset;
-  heading.dataset.page = current;
-  heading.replaceChildren(page.content.cloneNode(true));
   if (previous && previous !== current && !reduced.matches) turn(previous > current);
   spread.style.setProperty("--pos", position + "%");
   spread.style.setProperty("--mag", zoom);
@@ -101,6 +95,5 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") step(1);
   if (e.key === "ArrowLeft") step(-1);
 });
-guide.querySelectorAll(".illustrated").forEach((el) => (el.hidden = false));
 window.addEventListener("hashchange", () => show());
 show(true);
