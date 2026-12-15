@@ -7,7 +7,7 @@ async function painted(canvas) {
     .poll(() => canvas.evaluate((node) => node.getContext("2d").getImageData(10, 10, 1, 1).data[3]))
     .toBe(255);
 }
-test("Pages serves each route and a real 404", async ({ request }) => {
+test("Workers serves each route and a real 404", async ({ request }) => {
   for (const path of ["/", "/thesis/", "/apps/"]) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);

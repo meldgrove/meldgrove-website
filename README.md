@@ -13,7 +13,7 @@ npm run dev
 
 Wrangler, Cloudflare’s command-line tool, serves the built site locally. Run `npm run build` after edits, then refresh the page. The build replaces `dist/`. Only that directory is published.
 
-Install Chromium once and run the Playwright browser tests against the local Pages runtime.
+Install Chromium once and run the Playwright browser tests against the local Workers runtime.
 
 ```sh
 npx playwright install --with-deps chromium
@@ -28,19 +28,19 @@ The build writes complete HTML for each page. The letter and app index work with
 
 Use the original SVGs in [public/brand](public/brand) unchanged. The full Meldgrove logo and standalone mark may appear only in Evergreen (`#145D52`), black or white. Use white on dark backgrounds. Keep the whole logo a single color at full opacity, including in illustrations. App icons have their own colors.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-To publish with [Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/), connect `meldgrove/meldgrove-website` and use these settings.
+Connect `meldgrove/meldgrove-website` to [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) and use these settings.
 
 | Setting | Value |
 | --- | --- |
 | Project name | `meldgrove-website` |
 | Production branch | `main` |
-| Framework preset | None |
-| Root directory | Repository root |
+| Path | `/` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` |
 
-The [Wrangler configuration](wrangler.jsonc) specifies the same output directory for local development and direct uploads. To deploy to an existing Pages project from an authenticated checkout, run `npm run deploy`. The current branch determines whether this publishes a preview or production deployment. GitHub Actions only builds and tests the site.
+The [Wrangler configuration](wrangler.jsonc) serves `dist/` as [static assets](https://developers.cloudflare.com/workers/static-assets/) and uses `404.html` for missing pages. Enable preview builds for branches other than `main`.
 
-See [Cloudflare’s static site guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [Wrangler configuration reference](https://developers.cloudflare.com/pages/functions/wrangler-configuration/).
+After building, run `npx wrangler deploy --dry-run` to check the deployment locally. GitHub Actions runs the same check. For a manual production deployment from an authenticated checkout, run `npm run deploy`.
