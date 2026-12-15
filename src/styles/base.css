@@ -12,7 +12,9 @@
   --serif: Georgia, "Iowan Old Style", Charter, "Times New Roman", serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --ease: cubic-bezier(0.17, 0.75, 0.22, 1);
-  --gutter: 5vw;
+  /* Keep the same 5% inset once the page stops growing. */
+  --page-width: 1360px;
+  --gutter: max(5vw, 50vw - var(--page-width) * 0.45);
   --header: clamp(76px, 7vw, 116px);
   --footer: clamp(84px, 7vw, 112px);
   background: var(--paper);

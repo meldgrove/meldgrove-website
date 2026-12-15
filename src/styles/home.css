@@ -1,3 +1,16 @@
+/* Size text and art against the centered page, with edge-to-edge backgrounds. */
+#mount {
+  overflow: clip;
+}
+#front {
+  container-type: inline-size;
+  max-width: var(--page-width);
+  margin-inline: auto;
+}
+.site {
+  width: auto;
+  margin-inline: calc(50% - 50vw);
+}
 .site.ambition {
   display: grid;
   grid-template-columns: 48% 52%;
@@ -5,7 +18,7 @@
   background: linear-gradient(160deg, #1d344c, #102337 72%);
   color: #fff3d4;
   height: auto;
-  padding: 7% 5%;
+  padding: 7cqw var(--gutter);
   isolation: isolate;
 }
 .story {
@@ -14,7 +27,7 @@
 }
 .story h2 {
   margin: 0 0 2.65cqw;
-  font: 400 min(5.95cqw, 112px)/0.98 var(--serif);
+  font: 400 5.95cqw/0.98 var(--serif);
   letter-spacing: -0.059em;
   word-spacing: -0.025em;
 }
@@ -37,14 +50,12 @@
   margin-top: 1.5cqw;
 }
 
-#front {
-  overflow: clip;
-}
 .site.dawn {
-  --band: clamp(132px, 12.4cqw, 232px);
+  --band: max(132px, 12.4cqw);
   /* Fit the 1200 × 615 illustration above the caption. The desktop extends to both edges. */
   --scene: min(100cqw, max(49cqw, calc((100svh - var(--header) - var(--band)) * 1200 / 615)));
-  min-height: calc(100svh - var(--header));
+  /* Leave room for the mission on tall monitors once the scene reaches its full size. */
+  min-height: calc(min(100svh, 1080px) - var(--header));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
@@ -58,7 +69,7 @@
 .opening {
   z-index: 2;
   align-self: center;
-  margin-left: var(--gutter);
+  margin-inline: var(--gutter);
   padding-bottom: calc(var(--scene) * 0.14);
 }
 .site .opening h1 {
@@ -76,7 +87,7 @@
   width: var(--scene);
   justify-self: center;
 }
-.dayart .terrain {
+.terrain {
   overflow: visible;
 }
 .dayart .surface {
@@ -100,6 +111,10 @@
 .nightart,
 .folding {
   overflow: hidden;
+}
+.nightart .terrain {
+  width: 100cqw;
+  margin-inline: auto;
 }
 .nightart .surface {
   opacity: 0.126;
@@ -189,7 +204,7 @@
     padding-block: 4cqw;
   }
 }
-@media (min-width: 621px) and (max-aspect-ratio: 1/1) {
+@media (min-width: 621px) and (max-width: 1080px) and (max-aspect-ratio: 1/1) {
   .site.dawn {
     grid-template-rows: 1fr auto auto;
   }
@@ -200,7 +215,7 @@
     display: none;
   }
   .site .opening h1 {
-    font-size: 9.25cqw;
+    font-size: min(9.25cqw, 80px);
   }
   .dayart {
     grid-area: 2/1;
@@ -211,11 +226,11 @@
   }
   .dawn .deck {
     width: auto;
-    font-size: 2.55cqw;
+    font-size: min(2.55cqw, 23px);
     margin-bottom: 0.6em;
   }
   .dawn .next {
-    font-size: 2.2cqw;
+    font-size: min(2.2cqw, 21px);
   }
 }
 @container (max-width:620px) {
