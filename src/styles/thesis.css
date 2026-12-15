@@ -244,6 +244,7 @@
   padding-bottom: 1.3em;
 }
 #read h1 {
+  text-wrap: balance;
   padding: 0;
   font: 400 2.65em/1.05 var(--serif);
   letter-spacing: -0.043em;
@@ -292,24 +293,9 @@
     gap: 0.6em;
   }
 }
-/* The same letter, one spread at a time or uninterrupted. */
-.lettercopy p + p {
-  margin-top: 0.7em;
-}
-.lettercopy .signed,
-#read .signed {
-  font-family: var(--serif);
-  font-style: italic;
-  color: #145d52;
-  font-size: 1.28em;
-  letter-spacing: -0.03em;
-}
-.guide .foliohead:not([data-page="1"], [data-page="2"], [data-page="9"]) h1 {
+.guide .foliohead:not(:first-child) h1 {
   font-size: 3.64cqw;
   line-height: 1.035;
-}
-.guide .foliohead[data-page="6"] h1 {
-  font-size: 3.26cqw;
 }
 .guide .foliohead h1 i,
 #read i {
@@ -325,11 +311,6 @@
   padding: 0 10% 0 11%;
   font-size: clamp(14px, 1.56cqw, 24px);
 }
-.guide .lettercopy p.signed {
-  font-size: 1.26em;
-  line-height: 1.02;
-}
-
 #read .letter {
   margin: 2.6em auto 2.45em;
 }
@@ -339,16 +320,11 @@
   line-height: 1.52;
   letter-spacing: -0.012em;
 }
-#read .letter section:nth-child(3) .lead {
+#read .letter h2 {
   font: 400 1.45em/1.26 var(--serif);
   letter-spacing: -0.025em;
-  color: #145d52;
-  margin: 1.08em 0 0.78em;
-}
-#read .letter .signed {
-  font: italic 1.51em/1.12 var(--serif);
-  letter-spacing: -0.025em;
-  margin-top: 1.08em;
+  text-wrap: balance;
+  margin: 1.3em 0 0.45em;
 }
 .letterbottom {
   display: flex;
@@ -383,12 +359,9 @@
   }
 }
 @container (max-width:620px) {
-  .guide .foliohead:not([data-page="1"], [data-page="2"], [data-page="9"]) h1 {
+  .guide .foliohead:not(:first-child) h1 {
     font-size: 6.83cqw;
     line-height: 1.015;
-  }
-  .guide .foliohead[data-page="6"] h1 {
-    font-size: 6.46cqw;
   }
   .guide .lettercopy {
     padding: 0 6%;

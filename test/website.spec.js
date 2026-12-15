@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
+import spreads from "../src/thesis.json" with { type: "json" };
 
+const pageTotal = String(spreads.length).padStart(2, "0");
 const names = ["Hub", "CRM", "Event", "Helpdesk", "IAM", "Backup"];
 
 async function painted(canvas) {
@@ -19,13 +21,13 @@ test("Workers serves each route and a real 404", async ({ request }) => {
   expect(await missing.text()).toContain("Page not found");
 });
 
-test("the letter and all six repositories work without JavaScript", async ({ browser, baseURL }) => {
+test("the full thesis and all six repositories work without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   await page.goto("/");
   await expect(page.locator(".dayart svg")).toBeVisible();
   await page.getByText("Read our thesis").click();
   await expect(page.locator("#read")).toBeVisible();
-  await expect(page.locator("#read section")).toHaveCount(9);
+  await expect(page.locator("#read section")).toHaveCount(spreads.length);
   await page.getByText("Explore the apps").click();
   await expect(page.locator(".registry")).toBeVisible();
   for (const [i, name] of names.entries()) {
@@ -56,17 +58,18 @@ for (const width of [390, 1100]) {
     await expect(page.locator("header img")).toHaveAttribute("src", "/brand/meldgrove-logo.svg");
     await painted(page.locator("#vista"));
     await page.locator(".advance").click();
-    await expect(page.locator(".chapter:visible")).toContainText("02 of 09");
+    await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
     await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".chapter:visible")).toContainText("03 of 09");
+    await expect(page.locator(".chapter:visible")).toContainText(`03 of ${pageTotal}`);
     await page.goBack();
-    await expect(page.locator(".chapter:visible")).toContainText("02 of 09");
-    await page.getByText("Read the letter").click();
+    await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
+    await page.getByText("Read full text").click();
     await page.reload();
-    await expect(page.locator("#read .signed")).toHaveText("Meldgrove");
+    await expect(page.locator("#read h1")).toHaveText("We believe AI will reshape society.");
+    await expect(page.locator("#read h2")).toHaveCount(spreads.length - 1);
     await page.locator(".readnav a").click();
     const plain = (s) => s.replace(/\s+/g, " ").trim();
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < spreads.length; i++) {
       await page.locator(".pagebtn").nth(i).click();
       await expect(page.locator(".pagebtn").nth(i)).toHaveAttribute("aria-current", "page");
       const text = await page.locator(".foliohead:visible h1,.foliohead:visible .lettercopy").allInnerTexts();
