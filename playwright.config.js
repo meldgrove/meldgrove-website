@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 1,
   use: { baseURL, reducedMotion: "reduce" },
   webServer: {
-    command: `wrangler pages dev --ip 127.0.0.1 --port ${port} --inspector-port 0 --log-level warn`,
+    command: `wrangler dev --ip 127.0.0.1 --port ${port} --inspector-port 0 --log-level warn`,
     env: { WRANGLER_SEND_METRICS: "false" },
     url: baseURL,
   },

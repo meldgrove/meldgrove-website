@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "meldgrove-website",
-  "pages_build_output_dir": "./dist",
+  "previews": {},
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
   "compatibility_date": "2026-12-01",
 }
