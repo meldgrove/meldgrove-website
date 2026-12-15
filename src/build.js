@@ -74,8 +74,8 @@ page(
 );
 page(
   "thesis",
-  "To the next team · Thesis",
-  "A letter from Meldgrove about what a small team might accomplish in a world of advanced AI, and what we owe the team that comes next.",
+  "Our thesis",
+  "We believe AI will reshape society. Here’s why we need new ways of working, different tools and more control over the technology we depend on.",
   thesis,
 );
 page(
