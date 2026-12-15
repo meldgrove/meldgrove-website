@@ -11,16 +11,36 @@ function icon(book, kind) {
   return `<svg class="${kind}" aria-hidden="true" viewBox="0 0 32 32">${tile ? shapes : `<g transform="translate(4 4)" fill="currentColor">${shapes}</g>`}</svg>`;
 }
 
-function volume(book, i) {
+function cover(book, i) {
   const { name, topic, ink, paper } = book;
   const subtitle = topic.replace(" & ", " <br>&amp; ");
-  return `<a class="volume" href="#${slug(book)}" aria-label="${name}, ${topic.replace("&", "&amp;")}">
-   <span class="cover" style="--jacket:${ink};--base:${paper};--slice:${i * 20}%" aria-hidden="true">
+  return `<span class="cover" style="--jacket:${ink};--base:${paper};--slice:${i * 20}%" aria-hidden="true">
      <canvas width="400" height="1000"></canvas>
      <span class="top"><b class="title">${name}</b><span class="desc">${subtitle}</span></span>
      <span class="serial">${String(i + 1).padStart(2, "0")}</span>${icon(book, "glyph")}
-   </span>
- </a>`;
+   </span>`;
+}
+
+function volume(book, i) {
+  return `<a class="volume" href="#${slug(book)}" aria-label="${book.name}, ${book.topic.replace("&", "&amp;")}">${cover(book, i)}</a>`;
+}
+
+function reader(book, i) {
+  const previous = books.at(i - 1),
+    next = books[(i + 1) % books.length];
+  return `<article id="${slug(book)}" class="reader" data-name="${book.name}">
+    <div class="artleaf">${cover(book, i)}<canvas aria-hidden="true" width="1248" height="320" class="strip"></canvas></div>
+    <div class="record">
+      <div class="product">${icon(book, "tile")}${book.name}</div>
+      <h1>${book.question}</h1><p>${book.description}</p>
+      <a class="source" href="${repo(book)}" target="_blank" rel="noopener">View prototype on GitHub <span aria-hidden="true">↗</span></a>
+      <div class="flip">
+        <a href="#${slug(previous)}">← ${previous.name}</a>
+        <a href="#books">All apps</a>
+        <a href="#${slug(next)}">${next.name} →</a>
+      </div>
+    </div>
+  </article>`;
 }
 
 function entry(book) {
@@ -31,11 +51,10 @@ function entry(book) {
  </a>`;
 }
 
-export function apps(header) {
+export function apps() {
   return `<section class="site apps">
-   ${header}
    <div class="volumes">
-    <div class="collection" hidden>
+    <div class="collection">
      <div class="shelfintro">
        <h1>Apps for <i>AI-native</i> <br>organizations</h1>
        <p>At Meldgrove, we’re building six open-source prototypes to explore new ways for people and AI agents to work together.</p>
@@ -50,22 +69,14 @@ export function apps(header) {
          <svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 11h12M8 6l5 5-5 5M33 11H21m5-5-5 5 5 5"/></svg>
          <span>Bring together</span>
        </button>
-       <a href="https://github.com/meldgrove" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
      </div>
     </div>
-    <div class="registry">
-      <div class="appbar"><h1>App index</h1><a class="line" href="#books" hidden>Show books <span aria-hidden="true">→</span></a></div>
+    <div class="registry" id="list">
+      <div class="appbar"><h1>App index</h1><a class="line" href="#books">Show books <span aria-hidden="true">→</span></a></div>
       <p class="indexnote">All six apps are prototypes. Here’s what we’re exploring at Meldgrove.</p>
       <div class="list">${books.map(entry).join("")}</div>
     </div>
-    <article id="reader" hidden>
-      <div class="artleaf"><canvas aria-hidden="true" width="1248" height="320" class="strip"></canvas></div>
-      <div class="record">
-        <div class="product"></div><h1></h1><p></p>
-        <a class="source" target="_blank" rel="noopener">View prototype on GitHub <span aria-hidden="true">↗</span></a>
-        <div class="flip"><a></a><a href="#books">All apps</a><a></a></div>
-      </div>
-    </article>
+    ${books.map(reader).join("")}
    </div>
  </section>`;
 }

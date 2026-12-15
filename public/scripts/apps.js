@@ -1,14 +1,12 @@
 import { plate, painted, reduced, playPanorama, renderValley, resetView } from "./valley.js";
 
-const shelf = document.querySelector(".collection"),
-  tray = document.querySelector("#covers");
+const tray = document.querySelector("#covers");
 const wide = document.querySelector(".wideview"),
   join = document.querySelector("#join");
-const catalog = document.querySelector(".registry"),
-  reader = document.querySelector("#reader");
+const readers = [...document.querySelectorAll(".reader")];
 const books = [...document.querySelectorAll(".volume")];
-const entries = [...catalog.querySelectorAll(".listitem")];
-const repos = entries.map((e) => e.href);
+const entries = [...document.querySelectorAll(".listitem")];
+const selectedBook = () => books.findIndex((b) => b.hash === location.hash);
 const title = document.title,
   count = books.length;
 
@@ -24,6 +22,7 @@ function printSlice(canvas, i, img = sheet) {
 
 function paintReader() {
   if (active < 0 || !sheet) return;
+  const reader = readers[active];
   printSlice(reader.querySelector(".cover canvas"), active);
   const strip = reader.querySelector(".strip");
   const x = Math.max(0, Math.min(1, (active - 0.62) / 3.98)) * sheet.width * 0.61;
@@ -166,58 +165,40 @@ function unite(next, animate) {
   }
 }
 
-function showBook(i) {
-  const entry = entries[i],
-    name = entry.querySelector("b").textContent;
-  document.title = name + " · Apps · Meldgrove";
-  const art = reader.querySelector(".artleaf");
-  art.querySelector(".cover")?.remove();
-  art.prepend(books[i].querySelector(".cover").cloneNode(true));
-  reader.querySelector(".product").replaceChildren(entry.querySelector(".tile").cloneNode(true), name);
-  reader.querySelector("h1").textContent = entry.querySelector(".indextitle").textContent;
-  reader.querySelector("p").textContent = entry.querySelector(".summary").textContent;
-  reader.querySelector(".source").href = repos[i];
-  for (const d of [-1, 1]) {
-    const j = (i + d + count) % count;
-    const link = reader.querySelector(d < 0 ? ".flip a:first-child" : ".flip a:last-child");
-    const label = entries[j].querySelector("b").textContent;
-    link.href = books[j].hash;
-    link.textContent = d < 0 ? "← " + label : label + " →";
-  }
-  paintReader();
-}
+// The fragment selects a complete HTML view. Measure the outgoing cover
+// before the browser follows the link and changes :target.
+let origin;
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.matches(".volume")) origin = bounds(link);
+  else if (active >= 0 && link.hash === "#books") origin = bounds(readers[active].querySelector(".artleaf"));
+});
 
 function show(initial = false) {
-  const hash = location.hash,
-    list = hash === "#list",
-    i = books.findIndex((b) => b.hash === hash);
   const old = active;
-  const from = !initial && i >= 0 && !shelf.hidden && wide.hidden ? bounds(books[i]) : null;
-  const back = old >= 0 && i < 0 && !list ? bounds(reader.querySelector(".artleaf")) : null;
-  active = i;
+  active = selectedBook();
   unite(false, false);
-  shelf.hidden = i >= 0 || list;
-  catalog.hidden = !list;
-  reader.hidden = i < 0;
-  document.title = title;
-  if (i >= 0) showBook(i);
+  document.title = active < 0 ? title : readers[active].dataset.name + " · Apps · Meldgrove";
+  paintReader();
   if (!initial) resetView();
-  if (innerWidth >= 640) {
-    if (from) fly(i, from, bounds(reader.querySelector(".artleaf")));
-    if (back) fly(old, back, bounds(books[old]));
+  if (origin && innerWidth >= 640) {
+    if (active >= 0) fly(active, origin, bounds(readers[active].querySelector(".artleaf")));
+    else if (old >= 0) fly(old, origin, bounds(books[old]));
   }
+  origin = null;
 }
 
 books.forEach(hover);
 entries.forEach((entry, i) => (entry.href = books[i].hash));
-catalog.querySelector(".line").hidden = false;
 join.addEventListener("click", () => unite(wide.hidden, true));
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
   if (e.key === "Escape") location.hash = "books";
-  if (active < 0) return;
-  if (e.key === "ArrowRight") location.hash = books[(active + 1) % count].hash;
-  if (e.key === "ArrowLeft") location.hash = books[(active + count - 1) % count].hash;
+  const selected = selectedBook();
+  if (selected < 0) return;
+  if (e.key === "ArrowRight") location.hash = books[(selected + 1) % count].hash;
+  if (e.key === "ArrowLeft") location.hash = books[(selected + count - 1) % count].hash;
 });
 window.addEventListener("hashchange", () => show());
 show(true);

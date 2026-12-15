@@ -1,16 +1,15 @@
 import { illustrate } from "./art/home.js";
-export function home(header, logo) {
+export function home() {
   const { dusk, morning, sketch } = illustrate();
   return `<div id="front">
   <section class="site dawn">
-   ${header}
    <div class="opening"><h1>What does <br><i>good work</i> <br>look like with AI?</h1></div>
    <span class="hidden-text">At dusk, an engineer draws a bridge in red ink. A mechanical hummingbird brings a note to her desk.</span>
    <div class="dayart art" aria-hidden="true">${dusk}</div>
-   <footer>
+   <div class="caption">
     <p class="deck">We believe AI will reshape how organizations work. At Meldgrove, we’re exploring new ways for people and AI agents to work together. We build open-source technology to put those ideas into practice.</p>
     <a class="next" href="#ambition">Our mission <span aria-hidden="true">↓</span></a>
-   </footer>
+   </div>
   </section>
   <section class="site ambition" id="ambition" aria-labelledby="mission" tabindex="-1">
     <div class="story">
@@ -28,11 +27,10 @@ export function home(header, logo) {
     <div class="lightcopy"><h2 id="closehead">For more <br><i>tech sovereignty.</i></h2>
       <span class="hidden-text">At sunrise, the bridge spans the valley. The mechanical hummingbird hovers above an open hand.</span>
     </div>
-    <footer>
+    <div class="caption">
      <p class="deck">As AI takes on more of the work, organizations should be free to choose their models, set their own rules and keep control of their data. What they learn should stay theirs.</p>
      <a class="next" href="/apps/">Explore the apps <span aria-hidden="true">→</span></a>
-    </footer>
+    </div>
   </section>
-  <div class="colophon"><a href="/" aria-label="Meldgrove home" class="word">${logo}</a><a href="/thesis/">Thesis</a><a href="/apps/">Apps</a><a href="https://github.com/meldgrove" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
  </div>`;
 }

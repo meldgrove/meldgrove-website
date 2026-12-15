@@ -17,38 +17,35 @@ function letter({ heading, body }, i) {
 }
 
 function spread({ heading, body, position, zoom, phase }, i) {
-  return `<template data-position="${position}" data-zoom="${zoom}" data-phase="${phase}">
+  return `<div class="foliohead" id="${i + 1}" data-page="${i + 1}" data-position="${position}" data-zoom="${zoom}" data-phase="${phase}">
     <div><div class="chapter">Thesis &nbsp; / &nbsp; ${pad(i + 1)} of ${pad(spreads.length)}</div>
     <h1>${heading.replaceAll("<br>", " <br>")}</h1></div>
     <div class="lettercopy">${paragraphs(body, i === spreads.length - 1)}</div>
-  </template>`;
+  </div>`;
 }
 
-export function thesis(header) {
+export function thesis() {
   const illustrated =
-    '<a href="#1" hidden class="line illustrated">Illustrated edition <span aria-hidden="true">→</span></a>';
-  return `<section class="site guide reading">
-  ${header}
-  ${spreads.map(spread).join("")}
-  <div id="leafview" hidden>
+    '<a href="#1" class="line illustrated">Illustrated edition <span aria-hidden="true">→</span></a>';
+  return `<section class="site guide">
+  <div id="leafview">
     <article class="spread">
-      <div class="foliohead" aria-live="polite" aria-atomic="true"></div>
+      <div class="pagecopy" aria-live="polite" aria-atomic="true">${spreads.map(spread).join("")}</div>
       <div class="view"><canvas id="vista" width="1920" height="800" aria-label="A painted alpine valley from daybreak to nightfall"></canvas></div>
       <div class="gutter"></div><i class="leaf"></i>
     </article>
-    <footer class="paging">
+    <nav class="paging" aria-label="Thesis navigation">
       <a href="#read" class="mode">Read the letter</a>
       <div class="pagecount" role="group" aria-label="Thesis pages">
-        ${spreads.map(({ heading }, i) => `<a href="#${i + 1}" class="pagebtn" aria-label="Page ${i + 1}, ${plain(heading)}"></a>`).join("")}
+        ${spreads.map(({ heading }, i) => `<a href="#${i + 1}" class="pagebtn"${i === 0 ? ' aria-current="page"' : ""} aria-label="Page ${i + 1}, ${plain(heading)}"></a>`).join("")}
       </div>
-      <div class="turns"><a class="prior" aria-label="Previous page">←</a><a class="advance"></a></div>
-    </footer>
+      <div class="turns"><a class="prior" aria-label="Previous page">←</a><a class="advance" href="#2">Turn the page <span aria-hidden="true">→</span></a></div>
+    </nav>
   </div>
-  <article id="longread">
+  <article id="read">
     <div class="readnav"><span>Thesis</span>${illustrated}</div>
     <div class="letter">${spreads.map((s, i) => `<section>${letter(s, i)}</section>`).join("")}</div>
     <div class="letterbottom">${illustrated}<a class="line" href="/apps/">Explore the apps <span aria-hidden="true">→</span></a></div>
   </article>
-  <div class="surface" aria-hidden="true"></div>
  </section>`;
 }

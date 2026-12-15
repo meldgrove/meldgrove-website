@@ -4,48 +4,41 @@
 [hidden] {
   display: none !important;
 }
-:root.full {
-  --background: #eeefed;
-  --foreground: #161c19;
-  --border: #d7dad4;
-  --muted-foreground: #555f5a;
-  --card: #fff;
-  --radius: 10px;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+:root {
+  --g: #145d52;
+  --ink: #172d28;
+  --paper: #f8f6ee;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Iowan Old Style", Charter, "Times New Roman", serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --ease: cubic-bezier(0.17, 0.75, 0.22, 1);
+  --gutter: 5vw;
+  --header: clamp(76px, 7vw, 116px);
+  --footer: clamp(84px, 7vw, 112px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 440 100%/1.45 var(--sans);
+  letter-spacing: -0.02em;
 }
 body,
 main,
 h1,
 h2,
-h3,
-p,
-ol,
-figure {
+p {
   margin: 0;
 }
 body {
-  font: 14px/1.45 var(--font-sans, system-ui, sans-serif);
-  color: var(--foreground);
-}
-
-button,
-a,
-select,
-input {
-  font: inherit;
-  color: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-}
-button,
-select,
-a,
-input[type="range"] {
-  cursor: pointer;
-  touch-action: manipulation;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 button,
 a {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
   padding: 0;
   border: none;
   text-decoration: none;
@@ -65,29 +58,105 @@ svg {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
+.masthead,
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: var(--gutter);
+  min-height: var(--header);
+  font-size: clamp(15px, 1.3vw, 20px);
+  font-weight: 550;
+}
+.logo {
+  display: block;
+  width: clamp(120px, 13.3vw, 190px);
+  height: auto;
+}
+:is(.masthead, .colophon) nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 46px);
+}
+:is(.masthead, .colophon) nav a,
+.word {
+  min-height: 44px;
+  white-space: nowrap;
+}
+:is(.masthead, .colophon) nav a:hover,
+:is(.masthead, .colophon) nav [aria-current="page"],
+.line:hover,
+.paging a:hover,
+.shelffoot :is(a, button):hover,
+.next:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.32em;
+  text-decoration-thickness: 1px;
+}
+:is(.masthead, .colophon) nav [aria-current="page"] {
+  text-decoration-thickness: 2px;
+}
+.colophon {
+  border-top: 1px solid #183d3333;
+  min-height: var(--footer);
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 500;
+}
+.colophon .logo {
+  width: clamp(110px, 11vw, 158px);
+}
+@media (max-width: 620px) {
+  :root {
+    --gutter: 6vw;
+    --header: clamp(68px, 17vw, 86px);
+  }
+  .masthead .logo {
+    width: clamp(110px, 29vw, 146px);
+  }
+  .colophon .logo {
+    width: clamp(86px, 25vw, 124px);
+  }
+  .colophon nav {
+    gap: 3.4vw;
+    font-size: clamp(13px, 3.55vw, 16px);
+  }
+  .colophon nav a {
+    gap: 0.22em;
+  }
+}
+@media (max-width: 359px) {
+  .colophon {
+    flex-direction: column;
+    align-items: start;
+    padding-block: 12px;
+  }
+  .colophon nav {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+}
+#mount {
+  flex: 1;
+  width: 100%;
+  container-type: inline-size;
+  isolation: isolate;
+}
+#mount,
+.ambition {
+  outline: none;
+}
+body:is([data-page="apps"], [data-page="thesis"]) #mount {
+  max-width: clamp(960px, calc((100svh - var(--header) - var(--footer)) * 1.65), 1480px);
+  margin-inline: auto;
+  display: grid;
+  align-items: center;
+}
 .site {
-  --g: #145d52;
-  --ink: #172d28;
-  --bone: #fcf7e9;
-  --orange: #ce4c17;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --serif: Georgia, "Iowan Old Style", Charter, "Times New Roman", serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --ease: cubic-bezier(0.17, 0.75, 0.22, 1);
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: clamp(495px, 62cqw, 940px);
-  overflow: hidden;
-  background: var(--bone);
-  color: var(--ink);
-  font: 440 clamp(14px, 1.42cqw, 22px)/1.45 var(--sans);
-  letter-spacing: -0.02em;
-  border-radius: 0;
-}
-.logo {
-  width: clamp(118px, 13cqw, 195px);
-  aspect-ratio: 604/107;
+  font-size: clamp(14px, 1.42cqw, 22px);
 }
 .site h1 {
   font-size: 5.7cqw;
@@ -108,160 +177,45 @@ svg {
   mix-blend-mode: multiply;
   background-image: url(/grain.png);
 }
-@container (max-width:620px) {
-  .site {
-    height: clamp(606px, 158cqw, 820px);
-    font-size: 15px;
-  }
-  .site .logo {
-    width: 120px;
-  }
-  .site h1 {
-    font-size: 10cqw;
-  }
+.prose {
+  width: min(calc(100% - var(--gutter) * 2), 36em);
+  margin: clamp(34px, 5.6vw, 96px) auto clamp(62px, 8vw, 140px);
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.58;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
 }
-.site header {
-  position: absolute;
-  top: 4.7%;
-  left: 5%;
-  right: 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 6;
+.prose h1,
+.prose h2 {
+  font: 400 1.56em/1.1 var(--serif);
+  letter-spacing: -0.043em;
+  text-wrap: balance;
 }
-.site nav {
-  display: flex;
-  align-items: center;
-  gap: 2.4cqw;
-  font-size: clamp(12.5px, 1.31cqw, 20px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.prose h1 {
+  font-size: clamp(48px, 6.1vw, 88px);
+  letter-spacing: -0.056em;
+  margin-bottom: 0.6em;
 }
-.site .logo {
-  width: clamp(120px, 14.4cqw, 214px);
+.prose h2 {
+  margin-top: 1.45em;
+  margin-bottom: 0.52em;
+  color: var(--g);
 }
-.next {
-  font-weight: 570;
-  min-height: 2.9em;
-  font-size: clamp(14px, 1.45cqw, 23px);
-  gap: 0.9em;
-  position: relative;
-  z-index: 3;
-  letter-spacing: -0.02em;
+.prose address {
+  font-style: normal;
 }
-.next span {
-  font-weight: 430;
-  font-size: 1.28em;
-  transition: transform 0.35s var(--ease);
+.prose :is(p, address) + :is(p, address) {
+  margin-top: 1em;
 }
-.next:hover span {
-  transform: translateX(0.24em);
-}
-.site .deck {
-  font-size: clamp(15px, 1.8cqw, 27px);
-  line-height: 1.4;
-  letter-spacing: -0.026em;
-}
-@container (max-width:620px) {
-  .site header {
-    top: 3.7%;
-    left: 6%;
-    right: 6%;
-  }
-  .site .logo {
-    width: clamp(97px, 29cqw, 151px);
-  }
-  .site nav {
-    font-size: clamp(11.5px, 3.43cqw, 16px);
-    gap: 4cqw;
-  }
-  .site .deck {
-    font-size: clamp(15px, 4.35cqw, 22px);
-  }
-  .next {
-    font-size: clamp(14px, 4cqw, 19px);
-    min-height: 42px;
-  }
-}
-
-html.full {
-  --background: #112d2b;
-  --foreground: #192622;
-}
-.full body {
-  background: var(--background);
-}
-.full body[data-page="thesis"] {
-  --background: #e5e0d1;
-}
-.full body[data-page="apps"] {
-  --background: #efede5;
-}
-#mount {
-  width: 100%;
-  margin: auto;
-  container-type: inline-size;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.site,
-.full .site {
-  border-radius: 0;
-  box-shadow: none;
-}
-#mount,
-.ambition {
-  outline: none;
-}
-.full #mount {
-  max-width: 1580px;
-}
-.full body:not([data-page="home"]) {
-  min-height: 100dvh;
-  display: grid;
-  align-content: center;
-}
-.full body:not([data-page="home"]) #mount {
-  max-width: clamp(990px, 148dvh, 1550px);
-}
-.site header {
-  height: 36px;
-  top: 3.35cqw;
-}
-.site nav {
-  font-weight: 550;
-  gap: 2.55cqw;
-  font-size: clamp(14px, 1.42cqw, 22px);
-}
-.site nav a,
-.word,
-.colophon a {
-  min-height: 38px;
-  white-space: nowrap;
-}
-.site nav [aria-current="page"],
-.site nav a:hover,
-.colophon a:not(.word):hover,
-.line:hover {
+.prose a {
+  display: inline;
+  color: var(--g);
   text-decoration: underline;
-  text-underline-offset: 0.34em;
+  text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }
-.site nav [aria-current="page"] {
-  text-decoration-thickness: 1.75px;
-}
-.site .next {
-  gap: 0.65em;
-}
-.site .next:hover,
-.paging a:hover,
-.shelffoot a:hover,
-.shelffoot button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.34em;
-  text-decoration-thickness: 1px;
+.prose a:hover {
+  text-decoration-thickness: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -271,21 +225,4 @@ html.full {
     animation: none !important;
     scroll-behavior: auto !important;
   }
-}
-@media (min-width: 1580px) {
-  .full body[data-page="home"] {
-    background: #0b241e;
-  }
-}
-.missing {
-  background: #fffae9;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 2em;
-  min-height: 100dvh;
-}
-.missing a:not(.word) {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
