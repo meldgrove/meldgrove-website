@@ -186,20 +186,47 @@ test("shared header, footer and legal contacts on all routes", async ({ page }) 
   }
 });
 
-test("the homepage fills the screen without side gutters", async ({ page }) => {
+test("homepage scenes span the screen and the opening fits up to 1080px tall", async ({ page }) => {
   await page.goto("/");
   for (const [width, height] of [
     [390, 844],
     [768, 1024],
+    [1080, 1920],
     [1280, 800],
     [1920, 1080],
     [2560, 1080],
+    [2560, 1440],
+    [3440, 1440],
+    [3840, 2160],
   ]) {
     await page.setViewportSize({ width, height });
     const hero = await page.locator(".dawn").boundingBox();
-    expect(Math.round(hero.y + hero.height)).toBe(height);
+    expect(Math.round(hero.y + hero.height)).toBe(Math.min(height, 1080));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     for (const scene of [".dawn", ".ambition", ".lights"]) {
       expect(await page.locator(scene).boundingBox()).toMatchObject({ width, x: 0 });
     }
   }
+});
+
+test("homepage text and illustrations stay centered at desktop scale on larger monitors", async ({ page }) => {
+  await page.goto("/");
+  async function layout(width, height) {
+    await page.setViewportSize({ width, height });
+    return page.locator("h1, h2, .deck, .terrain, .study").evaluateAll((elements) =>
+      elements.map((el) => {
+        const box = el.getBoundingClientRect();
+        return {
+          offset: box.x - innerWidth / 2,
+          width: box.width,
+          height: box.height,
+          fontSize: getComputedStyle(el).fontSize,
+        };
+      }),
+    );
+  }
+  const desktop = await layout(1360, 1080);
+  expect(await layout(1920, 1080)).toEqual(desktop);
+  expect(await layout(3440, 1440)).toEqual(desktop);
+  expect(await layout(3840, 2160)).toEqual(desktop);
 });
