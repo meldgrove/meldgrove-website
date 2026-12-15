@@ -1,0 +1,16 @@
+{
+  "name": "meldgrove-website",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.js",
+    "dev": "npm run build && wrangler pages dev",
+    "test": "npm run build && playwright test",
+    "deploy": "npm run build && wrangler pages deploy"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "wrangler": "4.173.1"
+  }
+}
