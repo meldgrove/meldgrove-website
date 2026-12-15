@@ -1,0 +1,567 @@
+.guide {
+  background: radial-gradient(ellipse at 38% 34%, #f2eee0, #ded9c8);
+  color: #183d33;
+}
+.spread {
+  position: absolute;
+  isolation: isolate;
+  left: 6%;
+  top: 17%;
+  width: 88%;
+  height: 68%;
+  background: #fffae9;
+  border-radius: 0.6cqw 0.6cqw 0.33cqw 0.33cqw;
+  box-shadow:
+    0 0.23cqw #ddd4c3,
+    0 0.31cqw #9a8b71,
+    0 0.52cqw #f7eed6,
+    0 0.61cqw #ac9e83,
+    0 0.7cqw #f6e8cd,
+    0 0.94cqw 0.1cqw 0.23cqw #183b30,
+    0 1.1cqw 0.1cqw 0.22cqw #0d2f28,
+    0 2cqw 2cqw -0.55cqw #26190766,
+    0.6cqw 1cqw 3.9cqw #46331d2b;
+  perspective: 150cqw;
+}
+.spread:before {
+  content: "";
+  position: absolute;
+  inset: -0.38cqw;
+  box-shadow: 0 0 0 0.34cqw #1b433a;
+  border-radius: 0.77cqw;
+  pointer-events: none;
+}
+.spread:after {
+  content: "";
+  position: absolute;
+  top: -0.8cqw;
+  right: 6%;
+  width: 1.65cqw;
+  height: 3.85cqw;
+  background: linear-gradient(90deg, #bd4125, #d75a31, #b9391e);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  filter: drop-shadow(3px 4px 3px #0001);
+}
+.foliohead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 38%;
+  align-items: center;
+}
+.guide h1 {
+  font: 400 4.12cqw/0.98 var(--serif);
+  letter-spacing: -0.054em;
+  text-wrap: initial;
+  padding-left: 9%;
+}
+.guide h1 i {
+  font-weight: 400;
+}
+.foliohead p {
+  font-size: clamp(14.5px, 1.8cqw, 28px);
+  line-height: 1.37;
+  letter-spacing: -0.025em;
+  padding: 0 13% 0 11%;
+}
+.view {
+  height: 62%;
+  overflow: hidden;
+  border-radius: 0 0 0.25cqw 0.25cqw;
+}
+.view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+  transition: object-position 2s var(--ease);
+}
+.gutter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #573a100e,
+    transparent 1.3%,
+    transparent 42%,
+    #c18a3712 46.5%,
+    #55300f2b 49.45%,
+    #231a0d4f 50%,
+    #654a244d 50.2%,
+    #68472119 52%,
+    transparent 57%,
+    transparent 98%,
+    #47350b16
+  );
+  mix-blend-mode: multiply;
+}
+.leaf {
+  position: absolute;
+  inset: 0 0 0 50%;
+  background: linear-gradient(90deg, #938565, #ece6d0 10%, #fffbef 84%, #d1c5a6);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left center;
+}
+.guide footer {
+  position: absolute;
+  bottom: 2.35%;
+  left: 5.7%;
+  right: 5.7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pagecount {
+  display: flex;
+}
+.pagebtn {
+  width: clamp(26px, 3cqw, 42px);
+  height: 36px;
+}
+.pagebtn:before {
+  content: "";
+  width: 85%;
+  height: 3px;
+  background: #1f46343b;
+  border-radius: 3px;
+}
+.pagebtn[aria-current="page"]:before,
+.pagebtn:hover:before {
+  background: #1d4437;
+}
+@container (max-width:620px) {
+  .spread {
+    top: 14%;
+    height: 73%;
+    left: 7.5%;
+    width: 85%;
+  }
+  .gutter {
+    background: linear-gradient(90deg, #51371a33, transparent 4%, transparent 98%, #47350b12);
+  }
+  .spread:after {
+    width: 4cqw;
+    height: 9cqw;
+  }
+  .foliohead {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    height: 48%;
+    gap: 3.5cqw;
+  }
+  .guide h1 {
+    font-size: 8.36cqw;
+    padding: 0 6%;
+  }
+  .foliohead p {
+    font-size: clamp(14px, 4.07cqw, 21px);
+    line-height: 1.32;
+    padding: 0 8% 0 6%;
+  }
+  .view {
+    height: 52%;
+  }
+  .view canvas {
+    object-position: var(--pos, 34%) 50%;
+  }
+  .leaf {
+    left: 0;
+  }
+  .guide footer {
+    bottom: 2%;
+  }
+}
+@container (min-width:621px) {
+  .view canvas {
+    transform-origin: var(--pos, 50%) 56%;
+    transform: scale(var(--mag, 1));
+    transition:
+      transform 2.45s var(--ease),
+      transform-origin 2.3s var(--ease);
+  }
+}
+
+/* Thesis */
+.guide {
+  height: clamp(532px, 64cqw, 996px);
+}
+.guide .foliohead {
+  height: 43%;
+}
+.guide .view {
+  height: 57%;
+}
+.guide .foliohead h1 {
+  font-size: 4.02cqw;
+  line-height: 1.04;
+  font-weight: 400;
+  text-wrap: initial;
+}
+.guide .chapter {
+  font: 500 clamp(10px, 1.02cqw, 16px)/1.2 var(--mono);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  margin: 0 0 1.24cqw 9%;
+  color: #526657;
+}
+.guide .foliohead p {
+  font-size: clamp(14px, 1.54cqw, 24px);
+  padding-right: 10%;
+  line-height: 1.43;
+}
+.guide .leaf.back {
+  inset: 0 50% 0 0;
+}
+.paging {
+  font-size: clamp(14px, 1.42cqw, 22px);
+  font-weight: 550;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.turns {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 1.5em;
+}
+.turns a,
+.paging a {
+  min-height: 44px;
+}
+.paging .mode {
+  justify-self: start;
+}
+.prior {
+  font-size: 1.3em;
+  min-width: 28px;
+}
+.advance {
+  gap: 0.7em;
+}
+.pagebtn[aria-current="page"]:before {
+  background: #bc4820;
+}
+.guide.reading {
+  height: auto;
+  padding: clamp(100px, 12cqw, 187px) 6% 6%;
+}
+#longread {
+  margin: auto;
+  max-width: 42em;
+  padding: 6cqw;
+  background: #fff9e8;
+  box-shadow:
+    0 1px #b6aa89,
+    0 0.38cqw #f4edd4,
+    0 0.7cqw #173d32,
+    0.6cqw 1cqw 3cqw #53442733;
+  font-size: clamp(17px, 1.63cqw, 26px);
+}
+.readnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.87em;
+  border-bottom: 1px solid #1234;
+  padding-bottom: 1.3em;
+}
+#longread h1,
+#longread h2 {
+  padding: 0;
+  margin: 1.35em 0 0.45em;
+  font: 400 1.86em/1.05 var(--serif);
+  letter-spacing: -0.043em;
+}
+#longread h1 {
+  font-size: 2.5em;
+  margin-top: 0.85em;
+}
+#longread p {
+  line-height: 1.54;
+  letter-spacing: -0.01em;
+}
+#longread .next {
+  margin-top: 2em;
+  border-bottom: 1px solid currentColor;
+}
+@container (max-width:620px) {
+  .guide {
+    height: clamp(617px, 166cqw, 895px);
+  }
+  .guide .foliohead {
+    height: 55%;
+    gap: 3.75cqw;
+  }
+  .guide .foliohead h1 {
+    font-size: 8.33cqw;
+    padding: 0 0 0 6%;
+    width: 100%;
+    letter-spacing: -0.045em;
+  }
+  .foliohead > div {
+    width: 100%;
+  }
+  .guide .chapter {
+    font-size: clamp(10px, 2.77cqw, 14px);
+    margin: 0 0 2.8cqw 6%;
+  }
+  .guide .foliohead p {
+    font-size: clamp(14px, 3.98cqw, 21px);
+    line-height: 1.35;
+    padding: 0 6%;
+  }
+  .guide .view {
+    height: 45%;
+  }
+  .guide .spread {
+    height: 70%;
+    top: 14%;
+  }
+  .guide .leaf.back {
+    inset: 0;
+  }
+  .guide footer {
+    bottom: 1.9%;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    font-size: clamp(13px, 3.85cqw, 18px);
+  }
+  .pagecount {
+    grid-row: 1;
+    grid-column: span 2;
+    justify-self: center;
+  }
+  .guide .pagebtn {
+    width: 7.5cqw;
+    min-height: 26px;
+    height: 7.5cqw;
+  }
+  .paging a,
+  .turns a {
+    min-height: 10.8cqw;
+  }
+  .turns {
+    gap: 0.6em;
+  }
+  .guide.reading {
+    padding: 23cqw 4.5% 7%;
+  }
+  #longread {
+    padding: 7cqw;
+    font-size: clamp(15px, 4.35cqw, 19px);
+  }
+  #longread h1 {
+    font-size: 2.15em;
+  }
+}
+@container (max-width:360px) {
+  .guide .foliohead {
+    height: 60%;
+  }
+  .guide .view {
+    height: 40%;
+  }
+  .guide .spread {
+    top: 13%;
+    height: 72%;
+  }
+}
+
+.guide .paging {
+  display: grid;
+  padding: 0;
+  gap: 0;
+  align-items: center;
+}
+.guide .pagebtn {
+  width: clamp(23px, 3cqw, 42px);
+}
+.full body[data-page="thesis"] {
+  background: radial-gradient(ellipse at 38% 34%, #f2eee0, #ded9c8);
+}
+
+.full .site.guide {
+  background: none;
+}
+.full .guide .surface {
+  position: fixed;
+  opacity: 0.1;
+}
+@container (max-width:620px) {
+  .guide .paging {
+    grid-template-columns: 1fr auto;
+  }
+  .guide .pagebtn {
+    width: 7.5cqw;
+  }
+}
+@container (min-width:621px) and (max-width:680px) {
+  .guide .foliohead p {
+    font-size: 13.6px;
+  }
+}
+
+/* The same letter, one spread at a time or uninterrupted. */
+.lettercopy p + p {
+  margin-top: 0.7em;
+}
+.lettercopy .signed,
+#longread .signed {
+  font-family: var(--serif);
+  font-style: italic;
+  color: #145d52;
+  font-size: 1.28em;
+  letter-spacing: -0.03em;
+}
+.guide .foliohead:not([data-page="1"], [data-page="2"], [data-page="9"]) h1 {
+  font-size: 3.64cqw;
+  line-height: 1.035;
+}
+.guide .foliohead[data-page="6"] h1 {
+  font-size: 3.26cqw;
+}
+.guide .foliohead h1 i,
+#longread i {
+  color: #145d52;
+}
+.guide .lettercopy p {
+  padding: 0;
+  text-wrap: pretty;
+  font-size: inherit;
+  line-height: 1.39;
+}
+.guide .lettercopy {
+  padding: 0 10% 0 11%;
+  font-size: clamp(14px, 1.56cqw, 24px);
+}
+.guide .lettercopy p.signed {
+  font-size: 1.26em;
+  line-height: 1.02;
+}
+.guide .pagebtn {
+  width: clamp(22px, 3.2cqw, 44px);
+}
+#longread {
+  max-width: 43.5em;
+  font-size: clamp(17px, 1.53cqw, 24px);
+  padding: 4.15em 5.2em;
+}
+#longread .letter {
+  margin: 2.6em auto 2.45em;
+}
+#longread .letter h1 {
+  font-size: 2.65em;
+  margin: 0 0 0.76em;
+}
+#longread .letter p {
+  margin: 0 0 1.06em;
+  line-height: 1.52;
+  letter-spacing: -0.012em;
+}
+#longread .letter section:nth-child(3) .lead {
+  font: 400 1.45em/1.26 var(--serif);
+  letter-spacing: -0.025em;
+  color: #145d52;
+  margin: 1.08em 0 0.78em;
+}
+#longread .letter .signed {
+  font: italic 1.51em/1.12 var(--serif);
+  letter-spacing: -0.025em;
+  margin-top: 1.08em;
+}
+.letterbottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #1234;
+  padding-top: 1.45em;
+  font-size: 0.87em;
+}
+#longread a {
+  min-height: 36px;
+  font-weight: 510;
+}
+@container (max-width:850px) and (min-width:621px) {
+  .guide {
+    height: clamp(585px, 74cqw, 635px);
+  }
+  .guide .foliohead {
+    height: 48%;
+  }
+  .guide .view {
+    height: 52%;
+  }
+  .guide .lettercopy {
+    padding: 0 8.5% 0 9%;
+  }
+  .guide .turns {
+    gap: 0.65em;
+  }
+  #longread {
+    padding: 5.7cqw 7.7cqw;
+  }
+}
+@container (max-width:620px) {
+  .guide .foliohead:not([data-page="1"], [data-page="2"], [data-page="9"]) h1 {
+    font-size: 6.83cqw;
+    line-height: 1.015;
+  }
+  .guide .foliohead[data-page="6"] h1 {
+    font-size: 6.46cqw;
+  }
+  .guide .lettercopy {
+    padding: 0 6%;
+    font-size: clamp(14px, 3.98cqw, 21px);
+  }
+  .guide .lettercopy p {
+    line-height: 1.35;
+  }
+  .guide {
+    height: clamp(650px, 167cqw, 980px);
+  }
+  .guide .foliohead {
+    height: 61%;
+    gap: 3.45cqw;
+  }
+  .guide .view {
+    height: 39%;
+  }
+  .guide .pagebtn {
+    width: 7.8cqw;
+  }
+  #longread {
+    padding: 5.2cqw 6.4cqw;
+    font-size: clamp(16px, 4.35cqw, 21px);
+  }
+  #longread .letter {
+    margin: 1.85em auto;
+  }
+  #longread .letter h1 {
+    font-size: 2.13em;
+  }
+  .readnav,
+  .letterbottom {
+    font-size: clamp(12.5px, 3.42cqw, 16px);
+    padding-block: 0.68em;
+  }
+  .readnav {
+    padding-top: 0;
+  }
+  .letterbottom {
+    padding-bottom: 0;
+  }
+}
+
+.readnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.view {
+  background: url(/valley.webp) center / cover;
+}

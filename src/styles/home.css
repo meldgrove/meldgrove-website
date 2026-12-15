@@ -1,0 +1,394 @@
+.site.ambition {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  background: linear-gradient(#112d2b, #102b31 24%, #102535 70%, #102535);
+  color: #fff3d4;
+  height: auto;
+  padding: 5% 5% 7.2%;
+  isolation: isolate;
+}
+.story {
+  position: relative;
+  z-index: 2;
+}
+.story h2 {
+  margin: 0 0 2.65cqw;
+  font: 400 5.95cqw/0.98 var(--serif);
+  letter-spacing: -0.059em;
+  word-spacing: -0.025em;
+}
+.story h2 i {
+  color: #ffd988;
+}
+.story p {
+  font-size: clamp(15px, 1.62cqw, 25px);
+  max-width: 26em;
+  line-height: 1.47;
+  color: #dfebdf;
+  font-weight: 420;
+  letter-spacing: -0.014em;
+}
+.story p + p {
+  margin-top: 1.05em;
+}
+.story .next {
+  color: #ffdc95;
+  margin-top: 1.5cqw;
+}
+.colophon {
+  background: #0a2928;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 4% 5% 3.5%;
+  color: #e0e6d9;
+  font: 500 clamp(13px, 1.28cqw, 20px)/1.4 var(--font-sans, system-ui, sans-serif);
+  letter-spacing: -0.02em;
+}
+.colophon .word {
+  margin-right: auto;
+}
+.colophon .logo {
+  width: clamp(107px, 12cqw, 175px);
+}
+@container (max-width:620px) {
+  .site header {
+    top: 5.35cqw;
+  }
+  .site nav {
+    font-size: clamp(13px, 3.8cqw, 18px);
+    gap: 5cqw;
+  }
+  .site.ambition {
+    display: flex;
+    flex-direction: column;
+    padding: 10% 6% 6%;
+  }
+  .story {
+    width: 100%;
+  }
+  .story h2 {
+    font-size: 10.7cqw;
+    line-height: 1;
+    margin-bottom: 6cqw;
+  }
+  .story p {
+    font-size: clamp(15px, 4.2cqw, 22px);
+    max-width: none;
+  }
+  .story .next {
+    margin-top: 4cqw;
+  }
+  .colophon {
+    padding: 7% 6% 5%;
+    font-size: clamp(12px, 3.52cqw, 18px);
+    gap: 4.2cqw;
+  }
+  .colophon .logo {
+    width: 27cqw;
+  }
+}
+
+.site.dawn,
+.site.lights {
+  height: auto;
+}
+.site.dawn {
+  background: #102e32;
+  color: #fff4d6;
+}
+.site.lights {
+  background: #fff2ce;
+  color: #143a33;
+}
+.art {
+  pointer-events: none;
+}
+.dayart,
+.nightart,
+.folding {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dayart .surface,
+.folding .surface {
+  mix-blend-mode: overlay;
+  opacity: 0.105;
+  mask-image: linear-gradient(transparent, black 16%, black 89%, transparent);
+}
+.nightart .surface {
+  opacity: 0.126;
+  mask-image: linear-gradient(transparent, black 16%, black 78%, transparent);
+}
+.terrain,
+.study {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.opening,
+.lightcopy {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  top: 10.85cqw;
+}
+.site .opening h1 {
+  font: 400 5.85cqw/0.96 var(--serif);
+  letter-spacing: -0.06em;
+  word-spacing: -0.018em;
+  text-wrap: initial;
+}
+.opening i {
+  color: #ffdc95;
+}
+.lightcopy {
+  top: 6.25cqw;
+}
+.site .lightcopy h2 {
+  font: 400 6.27cqw/0.97 var(--serif);
+  letter-spacing: -0.053em;
+  margin: 0;
+}
+.lightcopy i {
+  color: #196154;
+}
+.site .next {
+  font-size: clamp(14px, 1.54cqw, 20px);
+  font-weight: 550;
+  min-height: 36px;
+  white-space: nowrap;
+  gap: 0.6em;
+  color: #ffdc95;
+}
+#front .site footer {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4%;
+  padding: 3.1cqw 5% 2cqw;
+  background: #112d2b;
+  color: #ffefc9;
+  margin-top: -1px;
+}
+#front .lights footer {
+  background: #0a2928;
+}
+.site footer .deck {
+  font-size: clamp(15px, 1.71cqw, 24px);
+  line-height: 1.41;
+  letter-spacing: -0.022em;
+  width: 72%;
+  font-weight: 430;
+}
+
+.atlas {
+  position: relative;
+  width: 105%;
+  margin-left: -1%;
+  isolation: isolate;
+}
+.folding .surface {
+  mask-image: radial-gradient(closest-side, black 62%, transparent);
+}
+.hidden-text {
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+@container (max-width:840px) and (min-width:621px) {
+  .site.ambition {
+    padding-top: 7%;
+    padding-bottom: 8%;
+  }
+}
+@container (max-width:620px) {
+  .opening {
+    top: max(20cqw, 66px);
+    left: 6%;
+  }
+  .site .opening h1 {
+    font-size: 9.55cqw;
+  }
+  .dayart {
+    padding-top: 42cqw;
+  }
+  .dayart .terrain {
+    width: 158%;
+    margin-left: -53.7%;
+  }
+  .site .lightcopy {
+    top: 7.6cqw;
+    left: 6%;
+  }
+  .site .lightcopy h2 {
+    font-size: 10.9cqw;
+  }
+  .valleyBanks {
+    transform: translate(408px, 170px) scale(0.67, 0.727);
+  }
+  .palm {
+    transform: translate(13px, 65px);
+  }
+  .nightart {
+    padding-top: 35cqw;
+  }
+  .nightart .terrain {
+    width: 156%;
+    margin-left: -53.5%;
+  }
+  #front .site footer {
+    display: block;
+    padding: 5.25cqw 6% 3cqw;
+  }
+  .site footer .deck {
+    width: auto;
+    font-size: clamp(15px, 4.14cqw, 21px);
+    line-height: 1.4;
+    margin-bottom: 0.65em;
+  }
+  .site .next {
+    font-size: clamp(14px, 4.05cqw, 19px);
+  }
+  .atlas {
+    margin: 5cqw 0 0;
+    width: 107%;
+  }
+  .site.ambition {
+    padding: 10% 6% 12%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .changed .mist {
+    animation: mist 34s ease-in-out infinite alternate;
+  }
+  .changed .geese {
+    animation: pass 28s ease-in-out infinite alternate;
+  }
+  .changed .clockneedle,
+  .changed .spin,
+  .changed .reverse {
+    animation: mechanical 19s linear infinite;
+  }
+  .changed .reverse {
+    animation-direction: reverse;
+    animation-duration: 12.48s;
+  }
+  .changed .clockneedle {
+    animation-duration: 60s;
+    animation-timing-function: steps(60);
+  }
+  .changed .wing {
+    animation: beat 0.53s ease-in-out infinite alternate;
+  }
+  .changed .humming,
+  .open .paperbird {
+    animation: hovering 3.2s ease-in-out var(--d) infinite alternate;
+  }
+  .changed .sketcher {
+    transform-origin: 0 115px;
+    animation: lean 5.3s ease-in-out infinite alternate;
+  }
+  .full .ambition.open .sortie {
+    animation: returnHome 1.45s var(--ease) backwards;
+  }
+  .ambition.open .second-bird {
+    animation-delay: 0.21s;
+  }
+  .ambition.open .third-bird {
+    animation-delay: 0.42s;
+  }
+  .changed .write {
+    animation: writing 6.4s ease-in-out infinite;
+  }
+  .full .ambition.open .study .inkpath {
+    stroke-dasharray: 1;
+    animation: drawBridge 1.07s var(--ease) 0.13s backwards;
+  }
+}
+@keyframes drawBridge {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mechanical {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mist {
+  to {
+    transform: translateX(65px);
+  }
+}
+@keyframes pass {
+  to {
+    transform: translate(69px, -15px);
+  }
+}
+@keyframes beat {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+@keyframes hovering {
+  0% {
+    transform: translate(0, -6px) rotate(-1deg);
+  }
+  100% {
+    transform: translate(-4px, 6px) rotate(1deg);
+  }
+}
+@keyframes returnHome {
+  from {
+    transform: translate(-79px, 30px) rotate(-8deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes writing {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  38% {
+    transform: translate(24px, -5px);
+  }
+  53% {
+    transform: translate(38px, -7px);
+  }
+  70% {
+    transform: translate(44px, -18px) rotate(-1deg);
+  }
+  88% {
+    transform: translate(2px, -13px);
+  }
+}
+@keyframes lean {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(1.3deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

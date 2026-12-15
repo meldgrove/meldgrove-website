@@ -1,0 +1,65 @@
+[
+  {
+    "heading": "To the<br><i>next team,</i>",
+    "body": "By the time you read this, an afternoon may be enough to rebuild every tool we make.\nWe hope there’s still something here worth taking.",
+    "position": 36,
+    "zoom": 1,
+    "phase": 0.19
+  },
+  {
+    "heading": "Perhaps there are<br><i>ten of you.</i>",
+    "body": "Maybe you’re helping a town prepare for the next flood, or trying to rebuild trust in the local government. You’ve spent years learning about a problem the rest of us barely understand.",
+    "position": 5,
+    "zoom": 1.65,
+    "phase": 0.06
+  },
+  {
+    "heading": "What if the ten of you<br>could have the impact<br>of <i>ten thousand?</i>",
+    "body": "A citizens’ group could follow a bill as closely as the industry that helped write it. Families scattered across a dozen countries could organize the first large study of a rare disease.",
+    "position": 22,
+    "zoom": 1.55,
+    "phase": 0.27
+  },
+  {
+    "heading": "Think of all the<br>problems that might<br><i>finally get a team.</i>",
+    "body": "We believe advances in AI, robotics and biotechnology could put that kind of power in the hands of small teams. We want millions of people to have a lasting impact on problems they once thought were too big for them.",
+    "position": 40,
+    "zoom": 1.48,
+    "phase": 0.42
+  },
+  {
+    "heading": "Ten people could also<br>make <i>mistakes</i> on the<br>scale of ten thousand.",
+    "body": "We believe people should decide what’s worth doing, which values guide the work and where to draw the line. People should take responsibility for the consequences, too.",
+    "position": 62,
+    "zoom": 1.65,
+    "phase": 0.62
+  },
+  {
+    "heading": "How do you stay<br><i>accountable</i> for more<br>work than you can<br>ever review?",
+    "body": "We don’t know yet. It’s one reason we’re rethinking how organizations work in a world of advanced AI.",
+    "position": 76,
+    "zoom": 1.55,
+    "phase": 0.78
+  },
+  {
+    "heading": "Some things take<br><i>longer than an<br>afternoon.</i>",
+    "body": "You might build an AI agent that can answer every letter sent to the town hall. It could take years to learn which letters should bring the mayor to someone’s front door.",
+    "position": 97,
+    "zoom": 1.55,
+    "phase": 1
+  },
+  {
+    "heading": "We’d like those years<br>to count for <i>more<br>than one team.</i>",
+    "body": "That’s why we started Meldgrove. We build open-source tools to try new ways of working and share what we learn, including where we went wrong. We hope that leaves you more of your best hours for the work that brought you together.",
+    "position": 73,
+    "zoom": 1.24,
+    "phase": 0.56
+  },
+  {
+    "heading": "Take <i>what helps.</i>",
+    "body": "Change what doesn’t fit. Choose someone else’s approach where it works better.\nAnd if you find a better way, leave a note for the team that comes after you.\nMeldgrove",
+    "position": 46,
+    "zoom": 1,
+    "phase": 0.21
+  }
+]

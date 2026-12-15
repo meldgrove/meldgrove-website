@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Hub",
+    "topic": "Central data & governance",
+    "question": "What does an organization know?",
+    "description": "We’re building Hub as a place where people and AI agents can draw on an organization’s knowledge, from the data it relies on to the thinking behind its decisions.",
+    "ink": "#122e27",
+    "paper": "#96bda9"
+  },
+  {
+    "name": "CRM",
+    "topic": "Relationships & outreach",
+    "question": "Can AI help people build trust?",
+    "description": "Trust grows between conversations, too. We believe AI can help people remember what matters to someone and follow through on a promise.",
+    "ink": "#302716",
+    "paper": "#f4e2ab"
+  },
+  {
+    "name": "Event",
+    "topic": "Participation & experience",
+    "question": "What makes a gathering worth the journey?",
+    "description": "One good conversation can make the whole trip worthwhile. We’re curious how AI could bring together people who might otherwise never meet. Event starts with invitations and participation.",
+    "ink": "#391f17",
+    "paper": "#ffb478"
+  },
+  {
+    "name": "Helpdesk",
+    "topic": "Requests & support",
+    "question": "What if asking once were enough?",
+    "description": "We want people to get help quickly, without having to explain the same problem twice. An AI agent could solve it on the spot or bring a colleague up to speed.",
+    "ink": "#261716",
+    "paper": "#eb8a70"
+  },
+  {
+    "name": "IAM",
+    "topic": "Identity & access",
+    "question": "Who can act on whose behalf?",
+    "description": "Every person and AI agent needs a distinct identity. With IAM, we’re working out how organizations can set and enforce limits on what each can see and do.",
+    "ink": "#fffae8",
+    "paper": "#39546a"
+  },
+  {
+    "name": "Backup",
+    "topic": "Data protection & recovery",
+    "question": "How do we protect years of work?",
+    "description": "An organization’s memory should outlive the systems that hold it. Our goal is to help teams recover their data even after the most devastating attacks and accidents.",
+    "ink": "#fffae8",
+    "paper": "#142438"
+  }
+]
