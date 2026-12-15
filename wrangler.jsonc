@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "meldgrove-website",
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
