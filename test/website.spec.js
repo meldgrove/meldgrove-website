@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import spreads from "../src/thesis.json" with { type: "json" };
 
 const pageTotal = String(spreads.length).padStart(2, "0");
-const names = ["Hub", "CRM", "Event", "Helpdesk", "IAM", "Backup"];
+const names = ["Hub", "CRM", "Helpdesk", "IAM", "Backup"];
 
 async function painted(canvas) {
   await expect
@@ -21,7 +21,7 @@ test("Workers serves each route and a real 404", async ({ request }) => {
   expect(await missing.text()).toContain("Page not found");
 });
 
-test("the full thesis and all six repositories work without JavaScript", async ({ browser, baseURL }) => {
+test("the full thesis and all app repositories work without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   await page.goto("/");
   await expect(page.locator(".dayart svg")).toBeVisible();
@@ -83,7 +83,7 @@ for (const width of [390, 1100]) {
       );
     }
     await page.locator(".advance").click();
-    await expect(page.locator(".volume")).toHaveCount(6);
+    await expect(page.locator(".volume")).toHaveCount(names.length);
     await expect(page.locator("header img")).toHaveAttribute("src", "/brand/meldgrove-logo.svg");
     await painted(page.locator(".volume canvas").first());
     await page.locator("#join").click();
