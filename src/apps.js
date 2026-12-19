@@ -14,7 +14,7 @@ function icon(book, kind) {
 function cover(book, i) {
   const { name, topic, ink, paper } = book;
   const subtitle = topic.replace(" & ", " <br>&amp; ");
-  return `<span class="cover" style="--jacket:${ink};--base:${paper};--slice:${i * 20}%" aria-hidden="true">
+  return `<span class="cover" style="--jacket:${ink};--base:${paper};--slice:${i * 100 / (books.length - 1)}%" aria-hidden="true">
      <canvas width="400" height="1000"></canvas>
      <span class="top"><b class="title">${name}</b><span class="desc">${subtitle}</span></span>
      <span class="serial">${String(i + 1).padStart(2, "0")}</span>${icon(book, "glyph")}
@@ -57,11 +57,11 @@ export function apps() {
     <div class="collection">
      <div class="shelfintro">
        <h1>Apps for <i>AI-native</i> <br>organizations</h1>
-       <p>At Meldgrove, we’re building six open-source prototypes to explore new ways for people and AI agents to work together.</p>
+       <p>At Meldgrove, we’re building open-source prototypes to explore new ways for people and AI agents to work together.</p>
      </div>
      <div class="rack">
        <div id="covers" role="group" aria-label="Choose an app">${books.map(volume).join("")}</div>
-       <div class="wideview" hidden><canvas width="2160" height="900" aria-label="All six covers joined into one continuous valley"></canvas></div>
+       <div class="wideview" hidden><canvas width="2160" height="900" aria-label="All covers joined into one continuous valley"></canvas></div>
      </div>
      <div class="shelffoot">
        <a href="#list">App index</a>
@@ -73,7 +73,7 @@ export function apps() {
     </div>
     <div class="registry" id="list">
       <div class="appbar"><h1>App index</h1><a class="line" href="#books">Show books <span aria-hidden="true">→</span></a></div>
-      <p class="indexnote">All six apps are prototypes. Here’s what we’re exploring at Meldgrove.</p>
+      <p class="indexnote">All apps are prototypes. Here’s what we’re exploring at Meldgrove.</p>
       <div class="list">${books.map(entry).join("")}</div>
     </div>
     ${books.map(reader).join("")}

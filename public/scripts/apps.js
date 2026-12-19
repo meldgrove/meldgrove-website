@@ -74,7 +74,7 @@ function hover(book, i) {
       }
       if (t - last > 38) {
         const n = Math.sin(((t - t0) / 2120) * Math.PI) ** 2;
-        renderValley(source, [0.26, 0.62, 0.65, 0.56, 0.67, 0.67][i] * n, plate);
+        renderValley(source, [0.26, 0.62, 0.56, 0.67, 0.67][i] * n, plate);
         printSlice(dest, i, source);
         if (entries[i].dataset.book === "iam") {
           const d = dest.getContext("2d");

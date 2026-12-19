@@ -1,6 +1,6 @@
 # Meldgrove website
 
-The website has three illustrated pages and a shared header and footer. The [homepage](src/home.js) tells the story of a bridge from first sketch to sunrise. [Thesis](src/thesis.json) is available as an illustrated book or a continuous essay. [Apps](src/apps.json) presents six prototypes as books whose covers form a single landscape.
+The website has three illustrated pages and a shared header and footer. The [homepage](src/home.js) tells the story of a bridge from first sketch to sunrise. [Thesis](src/thesis.json) is available as an illustrated book or a continuous essay. [Apps](src/apps.json) presents the prototypes as books whose covers form a single landscape.
 
 ## Local development
 

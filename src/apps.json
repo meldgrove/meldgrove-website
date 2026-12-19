@@ -11,17 +11,9 @@
     "name": "CRM",
     "topic": "Relationships & outreach",
     "question": "Can AI help people build trust?",
-    "description": "Trust grows between conversations, too. We believe AI can help people remember what matters to someone and follow through on a promise.",
+    "description": "A workshop can start a lasting relationship. With invitations and attendance in CRM, we want AI to help people remember what they promised and follow through.",
     "ink": "#302716",
     "paper": "#f4e2ab"
-  },
-  {
-    "name": "Event",
-    "topic": "Participation & experience",
-    "question": "What makes a gathering worth the journey?",
-    "description": "One good conversation can make the whole trip worthwhile. We’re curious how AI could bring together people who might otherwise never meet. Event starts with invitations and participation.",
-    "ink": "#391f17",
-    "paper": "#ffb478"
   },
   {
     "name": "Helpdesk",
