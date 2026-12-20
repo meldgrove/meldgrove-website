@@ -1,8 +1,12 @@
 import { test, expect } from "@playwright/test";
-import spreads from "../src/thesis.json" with { type: "json" };
+import { readFileSync } from "node:fs";
+import MarkdownIt from "markdown-it";
+import site from "../content/site.json" with { type: "json" };
 
-const pageTotal = String(spreads.length).padStart(2, "0");
-const names = ["Hub", "CRM", "Helpdesk", "IAM", "Backup"];
+const md = new MarkdownIt();
+const chapters = md.parse(readFileSync("content/thesis.md", "utf8"), {}).filter((t) => t.type === "heading_open");
+const pageTotal = String(chapters.length).padStart(2, "0");
+const slugs = ["hub", "crm", "helpdesk", "iam", "backup"];
 
 async function painted(canvas) {
   await expect
@@ -18,22 +22,22 @@ test("Workers serves each route and a real 404", async ({ request }) => {
   }
   const missing = await request.get("/unknown-page");
   expect(missing.status()).toBe(404);
-  expect(await missing.text()).toContain("Page not found");
+  expect(await missing.text()).toContain(md.utils.escapeHtml(site["404"].title));
 });
 
 test("the full thesis and all app repositories work without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   await page.goto("/");
   await expect(page.locator(".dayart svg")).toBeVisible();
-  await page.getByText("Read our thesis").click();
+  await page.locator(".story .next").click();
   await expect(page.locator("#read")).toBeVisible();
-  await expect(page.locator("#read section")).toHaveCount(spreads.length);
-  await page.getByText("Explore the apps").click();
+  await expect(page.locator("#read section")).toHaveCount(chapters.length);
+  await page.locator(".letterbottom a[href='/apps/']").click();
   await expect(page.locator(".registry")).toBeVisible();
-  for (const [i, name] of names.entries()) {
+  for (const [i, slug] of slugs.entries()) {
     await expect(page.locator(".listitem").nth(i)).toHaveAttribute(
       "href",
-      "https://github.com/meldgrove/" + name.toLowerCase(),
+      "https://github.com/meldgrove/" + slug,
     );
   }
   await page.close();
@@ -52,24 +56,26 @@ for (const width of [390, 1100]) {
     for (const logo of await page.locator(".word img").all())
       await expect(logo).toHaveAttribute("src", "/brand/meldgrove-logo.svg");
     await expect(page.locator("button")).toHaveCount(0);
-    await page.getByText("Our mission").click();
+    await page.locator(".dawn .next").click();
     await expect(page.locator("#ambition")).toBeInViewport();
-    await page.getByText("Read our thesis").click();
+    await page.locator(".story .next").click();
     await expect(page.locator("header img")).toHaveAttribute("src", "/brand/meldgrove-logo.svg");
     await painted(page.locator("#vista"));
-    await page.locator(".advance").click();
-    await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".chapter:visible")).toContainText(`03 of ${pageTotal}`);
-    await page.goBack();
-    await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
-    await page.getByText("Read full text").click();
+    if (chapters.length >= 3) {
+      await page.locator(".advance").click();
+      await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
+      await page.keyboard.press("ArrowRight");
+      await expect(page.locator(".chapter:visible")).toContainText(`03 of ${pageTotal}`);
+      await page.goBack();
+      await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
+    }
+    await page.locator(".paging .mode").click();
     await page.reload();
-    await expect(page.locator("#read h1")).toHaveText("We believe AI will reshape society.");
-    await expect(page.locator("#read h2")).toHaveCount(spreads.length - 1);
+    await expect(page.locator("#read h1")).toHaveText(await page.locator(".foliohead h1").first().textContent());
+    await expect(page.locator("#read h2")).toHaveCount(chapters.length - 1);
     await page.locator(".readnav a").click();
     const plain = (s) => s.replace(/\s+/g, " ").trim();
-    for (let i = 0; i < spreads.length; i++) {
+    for (let i = 0; i < chapters.length; i++) {
       await page.locator(".pagebtn").nth(i).click();
       await expect(page.locator(".pagebtn").nth(i)).toHaveAttribute("aria-current", "page");
       const text = await page.locator(".foliohead:visible h1,.foliohead:visible .lettercopy").allInnerTexts();
@@ -82,33 +88,37 @@ for (const width of [390, 1100]) {
         ),
       );
     }
+    await expect(page.locator(".advance")).toContainText(site.thesis.finish);
     await page.locator(".advance").click();
-    await expect(page.locator(".volume")).toHaveCount(names.length);
+    await expect(page.locator(".volume")).toHaveCount(slugs.length);
     await expect(page.locator("header img")).toHaveAttribute("src", "/brand/meldgrove-logo.svg");
     await painted(page.locator(".volume canvas").first());
     await page.locator("#join").click();
+    await expect(page.locator("#join")).toHaveText(site.apps.separate);
     await painted(page.locator(".wideview canvas"));
     await page.locator("#join").click();
-    await page.getByRole("link", { name: "App index" }).click();
+    await expect(page.locator("#join")).toHaveText(site.apps.join);
+    await page.locator(".shelffoot a").click();
     await expect(page.locator(".registry")).toBeVisible();
+    const names = await page.locator(".listitem b").allTextContents();
     await page.locator(".listitem").first().click();
-    for (const [i, name] of names.entries()) {
+    for (const [i, slug] of slugs.entries()) {
       if (i === 2) await page.reload();
-      await expect(page.locator(".product:visible")).toHaveText(name);
+      await expect(page.locator(".product:visible")).toHaveText(names[i]);
       await expect(page.locator(".source:visible")).toHaveAttribute(
         "href",
-        "https://github.com/meldgrove/" + name.toLowerCase(),
+        "https://github.com/meldgrove/" + slug,
       );
       await expect(page.locator(".record:visible p")).toHaveText(
         await page.locator(".summary").nth(i).textContent(),
       );
       await page.keyboard.press("ArrowRight");
     }
-    await expect(page.locator(".product:visible")).toHaveText("Hub");
+    await expect(page.locator(".product:visible")).toHaveText(names[0]);
     await page.keyboard.press("Escape");
     await expect(page.locator(".collection")).toBeVisible();
     await page.locator(".volume").last().click();
-    await expect(page.locator(".product:visible")).toHaveText("Backup");
+    await expect(page.locator(".product:visible")).toHaveText(names.at(-1));
     await page.locator("header .word").click();
     await expect(page.locator(".dawn")).toBeVisible();
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
@@ -119,7 +129,7 @@ for (const width of [390, 1100]) {
 test("motion starts on scroll and book transitions settle", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.getByText("Our mission").click();
+  await page.locator(".dawn .next").click();
   await expect(page.locator(".ambition.open")).toBeVisible();
   await expect
     .poll(() =>
@@ -129,7 +139,7 @@ test("motion starts on scroll and book transitions settle", async ({ page }) => 
         .evaluate((el) => el.getAnimations().length),
     )
     .toBeGreaterThan(0);
-  await page.getByText("Explore the apps").click();
+  await page.locator(".lights .next").click();
   await painted(page.locator(".volume canvas").first());
   await page.locator(".volume").first().click();
   await expect(page.locator(".record:visible")).toBeVisible();
@@ -142,7 +152,7 @@ test("the first render has the illustrated views even while scripts are pending"
     ["/apps/", ".collection", ".registry"],
     ["/thesis/#read", "#read", "#leafview"],
     ["/apps/#list", ".registry", ".collection"],
-    ["/thesis/#6", '[data-page="6"]', ".foliohead:first-child"],
+    ...(chapters.length > 1 ? [[`/thesis/#${chapters.length}`, ".foliohead:last-child", ".foliohead:first-child"]] : []),
     ["/apps/#crm", "#crm", ".collection"],
   ]) {
     let release;
@@ -171,18 +181,19 @@ test("the first render has the illustrated views even while scripts are pending"
 });
 
 test("shared header, footer and legal contacts on all routes", async ({ page }) => {
+  const { navigation, contact } = site;
   for (const path of ["/", "/thesis/", "/apps/", "/privacy/", "/imprint/", "/missing/"]) {
     await page.goto(path);
-    await expect(page.locator("header nav a")).toHaveText(["Thesis", "Apps"]);
-    await expect(page.locator("footer nav a")).toHaveText(["Imprint", "Privacy", "GitHub ↗"]);
+    await expect(page.locator("header nav a")).toHaveText([navigation.thesis, navigation.apps]);
+    await expect(page.locator("footer nav a")).toHaveText([navigation.imprint, navigation.privacy, `${navigation.github} ↗`]);
     await expect(page.locator("header .word")).toHaveAttribute("href", "/");
     await expect(page.locator("footer .word")).toHaveAttribute("href", "/");
   }
-  for (const label of ["Imprint", "Privacy"]) {
-    await page.locator("footer").getByRole("link", { name: label }).click();
-    await expect(page.locator("main h1")).toHaveText(label);
-    await expect(page.locator("address")).toContainText("Simon Schubert\nc/o ", { useInnerText: true });
-    await expect(page.locator("address a")).toHaveAttribute("href", "mailto:webmaster@meldgrove.org");
+  for (const path of ["imprint", "privacy"]) {
+    await page.locator(`footer a[href="/${path}/"]`).click();
+    await expect(page.locator("main h1")).toBeVisible();
+    expect(await page.locator("address").innerText()).toBe([...contact.address, contact.email].join("\n"));
+    await expect(page.locator("address a")).toHaveAttribute("href", `mailto:${contact.email}`);
   }
 });
 

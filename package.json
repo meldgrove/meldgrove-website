@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "build": "node src/build.js",
-    "dev": "npm run build && wrangler dev",
+    "dev": "wrangler dev",
     "test": "npm run build && playwright test",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
+    "markdown-it": "15.1.1",
     "wrangler": "4.173.1"
   }
 }

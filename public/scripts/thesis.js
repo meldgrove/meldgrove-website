@@ -61,8 +61,8 @@ function show(initial = false) {
   });
   const last = current === pages.length;
   advance.href = last ? "/apps/" : "#" + (current + 1);
-  advance.innerHTML =
-    (last ? "Explore apps" : current === 1 ? "Turn the page" : "Next page") + ' <span aria-hidden="true">→</span>';
+  const { start, next, finish: explore } = advance.dataset;
+  advance.firstChild.textContent = (last ? explore : current === 1 ? start : next) + " ";
   prior.style.visibility = current === 1 ? "hidden" : "visible";
   prior.href = "#" + Math.max(1, current - 1);
   if (document.activeElement === prior && current === 1) advance.focus({ preventScroll: true });

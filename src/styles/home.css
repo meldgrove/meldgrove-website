@@ -31,7 +31,7 @@
   letter-spacing: -0.059em;
   word-spacing: -0.025em;
 }
-.story h2 i {
+.story h2 em {
   color: #ffd988;
 }
 .story p {
@@ -78,8 +78,8 @@
   word-spacing: -0.018em;
   text-wrap: initial;
 }
-.opening i,
-.lightcopy i {
+.opening em,
+.lightcopy em {
   color: var(--g);
 }
 .dayart {

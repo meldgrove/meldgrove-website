@@ -1,0 +1,65 @@
+{
+  "navigation": {
+    "home": "Meldgrove home",
+    "thesis": "Thesis",
+    "apps": "Apps",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "github": "GitHub"
+  },
+  "home": {
+    "title": "Good work with AI",
+    "description": "Meldgrove explores new ways for people and AI agents to work together. We build open-source technology to put those ideas into practice.",
+    "mission": "Our mission",
+    "thesis": "Read our thesis",
+    "apps": "Explore the apps",
+    "dusk": "At dusk, an engineer draws a bridge in red ink. A mechanical hummingbird brings a note to her desk.",
+    "sketch": "Overnight, three paper birds return with a drawing of the bridge in green ink.",
+    "sunrise": "At sunrise, the bridge spans the valley. The mechanical hummingbird hovers above an open hand."
+  },
+  "thesis": {
+    "title": "Our thesis",
+    "description": "We believe AI will reshape society. Here’s why we need new ways of working, different tools and more control over the technology we depend on.",
+    "illustrated": "Illustrated edition",
+    "fullText": "Read full text",
+    "previous": "Previous page",
+    "start": "Turn the page",
+    "next": "Next page",
+    "finish": "Explore apps",
+    "valley": "A painted alpine valley from daybreak to nightfall"
+  },
+  "apps": {
+    "title": "Apps for AI-native organizations",
+    "description": "At Meldgrove, we’re building open-source prototypes to explore new ways for people and AI agents to work together.",
+    "choose": "Choose an app",
+    "landscape": "All covers joined into one continuous valley",
+    "join": "Bring together",
+    "separate": "Separate books",
+    "show": "Show books",
+    "all": "All apps",
+    "source": "View prototype on GitHub"
+  },
+  "imprint": {
+    "title": "Imprint",
+    "description": "Provider and contact details for the Meldgrove website."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "How the Meldgrove website handles personal data and how to exercise your rights."
+  },
+  "contact": {
+    "address": [
+      "Simon Schubert",
+      "c/o ProjectTogether gGmbH",
+      "Karl-Liebknecht-Straße 34",
+      "10178 Berlin",
+      "Germany"
+    ],
+    "email": "webmaster@meldgrove.org"
+  },
+  "404": {
+    "title": "Page not found",
+    "description": "This page could not be found.",
+    "return": "Return home"
+  }
+}
