@@ -182,13 +182,6 @@
   font-weight: 400;
   text-wrap: initial;
 }
-.guide .chapter {
-  font: 500 clamp(10px, 1.02cqw, 16px)/1.2 var(--mono);
-  letter-spacing: 0.065em;
-  text-transform: uppercase;
-  margin: 0 0 1.24cqw 9%;
-  color: #526657;
-}
 
 .guide .leaf.back {
   inset: 0 50% 0 0;
@@ -240,9 +233,6 @@
   font-size: clamp(17px, 1.53cqw, 24px);
 }
 .readnav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   font-size: 0.87em;
   border-bottom: 1px solid #1234;
   padding-bottom: 1.3em;
@@ -263,10 +253,6 @@
   }
   .foliohead > div {
     width: 100%;
-  }
-  .guide .chapter {
-    font-size: clamp(10px, 2.77cqw, 14px);
-    margin: 0 0 2.8cqw 6%;
   }
 
   .guide .leaf.back {
@@ -337,7 +323,7 @@
   padding-top: 1.45em;
   font-size: 0.87em;
 }
-#read :is(.readnav, .letterbottom) a {
+#read .letterbottom a {
   min-height: 36px;
   font-weight: 510;
 }

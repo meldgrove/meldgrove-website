@@ -10,7 +10,6 @@ const scenes = [
   { position: 97, zoom: 1.55, phase: 1 },
   { position: 46, zoom: 1, phase: 0.21 },
 ];
-const pad = (n) => String(n).padStart(2, "0");
 const label = (key) => text("thesis", key);
 
 function essaySection({ tag: title, html, body }) {
@@ -21,8 +20,7 @@ function spread({ html, body }, i, chapters) {
   const progress = i / Math.max(1, chapters.length - 1);
   const { position, zoom, phase } = scenes[Math.round(progress * (scenes.length - 1))];
   return `<div class="foliohead" id="${i + 1}" data-page="${i + 1}" data-position="${position}" data-zoom="${zoom}" data-phase="${phase}">
-    <div><div class="chapter">${text("navigation", "thesis")} &nbsp; / &nbsp; ${pad(i + 1)} of ${pad(chapters.length)}</div>
-    <h1>${html}</h1></div>
+    <h1>${html}</h1>
     <div class="lettercopy">${body}</div>
   </div>`;
 }
@@ -51,7 +49,7 @@ export function thesis() {
     </nav>
   </div>
   <article id="read">
-    <div class="readnav"><span>${text("navigation", "thesis")}</span>${illustrated}</div>
+    <div class="readnav">${text("navigation", "thesis")}</div>
     <div class="letter">${chapters.map(essaySection).join("")}</div>
     <div class="letterbottom">${illustrated}<a class="line" href="/apps/">${text("home", "apps")} <span aria-hidden="true">→</span></a></div>
   </article>
