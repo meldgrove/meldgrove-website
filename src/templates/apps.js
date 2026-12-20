@@ -52,7 +52,7 @@ function reader(book, i) {
       <a class="source" href="${repo(book)}" target="_blank" rel="noopener">${label("source")} <span aria-hidden="true">↗</span></a>
       <div class="flip">
         <a href="#${previous.slug}">← ${previous.name}</a>
-        <a href="#books">${label("all")}</a>
+        <a class="all" href="#books">${label("all")}</a>
         <a href="#${next.slug}">${next.name} →</a>
       </div>
     </div>
@@ -83,19 +83,20 @@ export function apps() {
      </div>
      <div class="rack">
        <div id="covers" role="group" aria-label="${label("choose")}">${books.map(volume).join("")}</div>
-       <div class="wideview" hidden><canvas width="2160" height="900" aria-label="${label("landscape")}"></canvas></div>
      </div>
      <div class="shelffoot">
-       <a href="#list">${index.html}</a>
-       <button id="join" aria-pressed="false" data-join="${label("join")}" data-separate="${label("separate")}">
-         <svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 11h12M8 6l5 5-5 5M33 11H21m5-5-5 5 5 5"/></svg>
-         <span>${label("join")}</span>
-       </button>
+       <a href="#list">
+         <svg viewBox="0 0 34 22" aria-hidden="true"><path d="M4 5h1m5 0h19M4 11h1m5 0h19M4 17h1m5 0h19"/></svg>
+         <span>${label("open")}</span>
+       </a>
      </div>
     </div>
     <div class="registry" id="list">
-      <div class="appbar"><h1>${index.html}</h1><a class="line" href="#books">${label("show")} <span aria-hidden="true">→</span></a></div>
-      <div class="indexnote">${index.body}</div>
+      <div class="shelfintro"><h1>${index.html}</h1><div class="intro">${index.body}</div></div>
+      <div class="wideview"><canvas width="2160" height="900" aria-label="${label("landscape")}"></canvas></div>
+      <div class="shelffoot">
+        <a href="#books"><span aria-hidden="true">←</span> ${label("show")}</a>
+      </div>
       <div class="list">${books.map(entry).join("")}</div>
     </div>
     ${books.map(reader).join("")}

@@ -34,6 +34,8 @@ test("the full thesis and all app repositories work without JavaScript", async (
   await expect(page.locator("#read section")).toHaveCount(chapters.length);
   await page.locator(".letterbottom a[href='/apps/']").click();
   await expect(page.locator(".registry")).toBeVisible();
+  await expect(page.locator(".wideview")).toBeHidden();
+  await expect(page.locator(".summary").first()).toBeVisible();
   for (const [i, slug] of slugs.entries()) {
     await expect(page.locator(".listitem").nth(i)).toHaveAttribute(
       "href",
@@ -93,13 +95,15 @@ for (const width of [390, 1100]) {
     await expect(page.locator(".volume")).toHaveCount(slugs.length);
     await expect(page.locator("header img")).toHaveAttribute("src", "/brand/meldgrove-logo.svg");
     await painted(page.locator(".volume canvas").first());
-    await page.locator("#join").click();
-    await expect(page.locator("#join")).toHaveText(site.apps.separate);
+    await expect(page.locator(".collection .shelffoot").getByRole("button")).toHaveCount(0);
+    await page.getByRole("link", { name: site.apps.open }).click();
+    await expect(page).toHaveURL(/#list$/);
+    await expect(page.locator(".wideview")).toBeVisible();
+    await expect(page.locator(".flight")).toHaveCount(0);
     await painted(page.locator(".wideview canvas"));
-    await page.locator("#join").click();
-    await expect(page.locator("#join")).toHaveText(site.apps.join);
-    await page.locator(".shelffoot a").click();
-    await expect(page.locator(".registry")).toBeVisible();
+    await expect(page.locator(".listitem:visible")).toHaveCount(slugs.length);
+    await expect(page.locator(".summary").first()).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const names = await page.locator(".listitem b").allTextContents();
     await page.locator(".listitem").first().click();
     for (const [i, slug] of slugs.entries()) {
@@ -125,6 +129,31 @@ for (const width of [390, 1100]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("the app index joins the covers and stays reachable from an app", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/apps/");
+  await painted(page.locator(".volume canvas").first());
+  await page.getByRole("link", { name: site.apps.open }).click();
+  await expect(page.locator(".flight")).toHaveCount(slugs.length);
+  await expect(page.locator(".flight")).toHaveCount(0);
+  await page.locator(".listitem").first().click();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#crm")).toBeVisible();
+  await page.locator(".flip a[href='#list']:visible").click();
+  await expect(page.locator(".wideview")).toBeVisible();
+  await page.reload();
+  await painted(page.locator(".wideview canvas"));
+  await page.getByRole("link", { name: site.apps.show }).click();
+  await expect(page.locator(".flight")).toHaveCount(slugs.length);
+  await expect(page.locator(".flight")).toHaveCount(0);
+  await expect(page.locator("#covers")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".wideview")).toBeVisible();
+  await page.locator(".listitem").last().click();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/#list$/);
+});
 
 test("motion starts on scroll and book transitions settle", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
