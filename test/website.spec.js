@@ -131,6 +131,24 @@ for (const width of [390, 1100]) {
   });
 }
 
+test("the mobile thesis zooms into the valley and back out", async ({ page }) => {
+  test.skip(chapters.length < 3, "Only the middle chapters zoom in.");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/thesis/");
+  const vista = page.locator("#vista");
+  await painted(vista);
+  const width = async () => (await vista.boundingBox()).width;
+  const opening = await width();
+  const pages = page.locator(".pagebtn");
+  const middle = Math.floor(chapters.length / 2);
+  const zoom = Number(await page.locator(".foliohead").nth(middle).getAttribute("data-zoom"));
+  await pages.nth(middle).click();
+  await expect.poll(width).toBeCloseTo(opening * zoom, 1);
+  await pages.last().click();
+  await expect.poll(width).toBeCloseTo(opening, 1);
+});
+
 test("the app index joins the covers and stays reachable from an app", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/apps/");
