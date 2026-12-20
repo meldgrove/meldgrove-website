@@ -68,7 +68,12 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 53%;
-  transition: object-position 2s var(--ease);
+  transform-origin: var(--pos, 50%) 56%;
+  transform: scale(var(--mag, 1));
+  transition:
+    object-position 2s var(--ease),
+    transform 2.45s var(--ease),
+    transform-origin 2.3s var(--ease);
 }
 .gutter {
   position: absolute;
@@ -154,15 +159,6 @@
   }
   .leaf {
     left: 0;
-  }
-}
-@container (min-width:621px) {
-  .view canvas {
-    transform-origin: var(--pos, 50%) 56%;
-    transform: scale(var(--mag, 1));
-    transition:
-      transform 2.45s var(--ease),
-      transform-origin 2.3s var(--ease);
   }
 }
 
