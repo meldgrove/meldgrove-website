@@ -158,7 +158,6 @@
   margin: auto;
 }
 .shelfintro,
-.appbar,
 .shelffoot,
 .flip {
   display: flex;
@@ -169,8 +168,7 @@
   margin-bottom: 3.7cqw;
   gap: 3%;
 }
-.shelfintro h1,
-.appbar h1 {
+.shelfintro h1 {
   font: 400 4.47cqw/1 var(--serif);
   letter-spacing: -0.055em;
   overflow-wrap: anywhere;
@@ -231,14 +229,25 @@
   display: block;
 }
 .shelffoot {
+  justify-content: flex-end;
   margin-top: 3.2cqw;
   font-size: clamp(14px, 1.4cqw, 22px);
   letter-spacing: -0.022em;
-  font-weight: 515;
+  font-weight: 600;
+  color: var(--g);
 }
-.shelffoot a,
-.shelffoot button {
+.shelffoot a {
   min-height: 42px;
+}
+.collection .shelffoot span {
+  padding: 0.25em 0;
+  border-bottom: 1px solid;
+}
+.collection .shelffoot a:hover {
+  text-decoration: none;
+}
+.collection .shelffoot a:hover span {
+  box-shadow: 0 1px 0;
 }
 .shelffoot svg {
   width: 1.52em;
@@ -248,24 +257,22 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#join[aria-pressed="true"] svg {
-  transform: rotate(180deg);
+.registry .shelfintro {
+  margin-bottom: 2.25cqw;
 }
-.appbar {
-  margin-bottom: 1.55cqw;
-}
-.appbar a {
-  font-weight: 550;
+.registry .shelffoot {
+  margin-top: 1.25cqw;
 }
 .index-entry {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: auto 18% 1fr auto;
-  gap: 2.2cqw;
+  grid-template-columns: auto 16% 1fr auto;
+  gap: 2cqw;
   align-items: center;
   border-top: 1px solid #142e2636;
-  padding: 1.55cqw 0;
+  min-height: 52px;
+  padding: 1.15cqw 0;
   font-size: clamp(14px, 1.43cqw, 22px);
   line-height: 1.4;
 }
@@ -289,17 +296,17 @@
 }
 .listitem b {
   display: block;
-  font-size: 1.5em;
+  font-size: 1.12em;
   letter-spacing: -0.04em;
   font-weight: 550;
   line-height: 1.2;
 }
 .tile {
-  width: 2.2em;
+  width: 1.8em;
   flex: none;
 }
 .index-entry > span:last-child {
-  font-size: 1.4em;
+  font-size: 1.18em;
 }
 .reader {
   display: grid;
@@ -401,8 +408,7 @@
     display: block;
     margin-bottom: 6.25cqw;
   }
-  .shelfintro h1,
-  .appbar h1 {
+  .shelfintro h1 {
     font-size: 8.45cqw;
     margin: 0 0 2.8cqw;
   }
@@ -432,32 +438,26 @@
   }
   .shelffoot {
     margin-top: 6cqw;
-    font-size: clamp(12.5px, 3.55cqw, 18px);
-    gap: 2vw;
+    font-size: clamp(14px, 3.8cqw, 18px);
   }
   .shelffoot svg {
     width: 1.35em;
   }
   .index-entry {
     grid-template-columns: auto 1fr auto;
-    gap: 3cqw 4cqw;
-    padding: 4cqw 0;
+    gap: 0 3cqw;
+    padding: 2.8cqw 0;
   }
-  .listitem b {
-    display: flex;
-    align-items: baseline;
-    gap: 2.3cqw;
+  .index-entry .tile {
+    width: 1.6em;
   }
   .index-entry > span:last-child {
     grid-row: 1;
     grid-column: 3;
   }
   .index-entry > div {
-    grid-column: 1/-1;
-    font-size: clamp(14px, 4.2cqw, 21px);
-  }
-  .appbar a {
-    font-size: clamp(13px, 3.6cqw, 18px);
+    grid-column: 2/-1;
+    font-size: clamp(14px, 3.95cqw, 19px);
   }
   .reader {
     grid-template-columns: 1fr;
@@ -518,7 +518,7 @@
 .record h1 {
   text-wrap: balance;
 }
-:is(.intro, .indexnote, .description, .summary) > * + * {
+:is(.intro, .description, .summary) > * + * {
   margin-top: 0.7em;
 }
 @container (max-width:620px) {
@@ -543,17 +543,7 @@
   display: block;
   text-wrap: pretty;
   color: #193e35;
-  font-size: 1.07em;
-  font-weight: 595;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.3em;
-}
-.indexnote {
-  font-size: clamp(15px, 1.62cqw, 24px);
-  letter-spacing: -0.018em;
-  line-height: 1.42;
-  margin-bottom: 2.8cqw;
-  color: #354b43;
+  font-weight: 450;
 }
 @container (min-width:821px) {
   .record h1 {
@@ -564,16 +554,6 @@
   }
 }
 @container (max-width:620px) {
-  .indexnote {
-    margin: 0 0 6cqw;
-    font-size: clamp(15px, 4.1cqw, 21px);
-  }
-  .appbar h1 {
-    margin: 0;
-  }
-  .appbar {
-    margin-bottom: 3.2cqw;
-  }
   .record {
     gap: 4.7cqw;
   }
@@ -603,14 +583,20 @@
   display: none;
 }
 @media (scripting: enabled) {
-  .registry:not(:target) {
+  .registry:not(:target),
+  .summary {
     display: none;
   }
 }
 @media (scripting: none) {
   .collection,
-  .registry .line,
+  .wideview,
+  .shelffoot,
   .volumes:has(.reader:target) .registry {
     display: none;
+  }
+  .indextitle {
+    font-weight: 595;
+    margin-bottom: 0.3em;
   }
 }

@@ -33,9 +33,8 @@
     "description": "At Meldgrove, we’re building open-source prototypes to explore new ways for people and AI agents to work together.",
     "choose": "Choose an app",
     "landscape": "All covers joined into one continuous valley",
-    "join": "Bring together",
-    "separate": "Separate books",
-    "show": "Show books",
+    "open": "Open app index",
+    "show": "Back to books",
     "all": "All apps",
     "source": "View prototype on GitHub"
   },

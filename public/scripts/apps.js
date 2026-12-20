@@ -1,8 +1,10 @@
 import { plate, painted, reduced, playPanorama, renderValley, resetView } from "./valley.js";
 
-const tray = document.querySelector("#covers");
-const wide = document.querySelector(".wideview"),
-  join = document.querySelector("#join");
+const collection = document.querySelector(".collection");
+const registry = document.querySelector("#list");
+const wide = document.querySelector(".wideview");
+const indexTitle = registry.querySelector("h1").textContent;
+const allApps = document.querySelector(".flip .all").textContent;
 const readers = [...document.querySelectorAll(".reader")];
 const books = [...document.querySelectorAll(".volume")];
 const entries = [...document.querySelectorAll(".listitem")];
@@ -60,7 +62,7 @@ function hover(book, i) {
     printSlice(dest, i);
   };
   const start = () => {
-    if (!sheet || reduced.matches || !wide.hidden) return;
+    if (!sheet || reduced.matches) return;
     cancel();
     const source = document.createElement("canvas");
     source.width = 1536;
@@ -106,8 +108,8 @@ function hover(book, i) {
 function stopFlight() {
   stop();
   document.querySelectorAll(".flight").forEach((el) => el.remove());
-  tray.getAnimations().forEach((a) => a.cancel());
-  wide.getAnimations().forEach((a) => a.cancel());
+  collection.getAnimations().forEach((a) => a.cancel());
+  registry.getAnimations().forEach((a) => a.cancel());
 }
 const bounds = (el) => el.getBoundingClientRect();
 function fly(i, from, to, delay = 0, join = false) {
@@ -142,46 +144,52 @@ function fly(i, from, to, delay = 0, join = false) {
   motion.onfinish = () => card.remove();
 }
 
-function unite(next, animate) {
-  stopFlight();
-  const slices = () => {
-    const { top, left, width, height } = bounds(wide);
-    return books.map((_, n) => ({ top, left: left + (n * width) / count, width: width / count, height }));
-  };
-  const from = animate ? (next ? books.map(bounds) : slices()) : [];
-  tray.hidden = next;
-  wide.hidden = !next;
-  join.setAttribute("aria-pressed", String(next));
-  join.querySelector("span").textContent = next ? join.dataset.separate : join.dataset.join;
-  if (next) stop = playPanorama(wide.querySelector("canvas"), 0, 1, 3960);
-  if (animate && !reduced.matches) {
-    const to = next ? slices() : books.map(bounds);
-    books.forEach((_, i) => fly(i, from[i], to[i], Math.abs((count - 1) / 2 - i) * 45, next));
-    (next ? wide : tray).animate([{ opacity: 0 }, { opacity: 1 }], {
-      delay: 305,
-      duration: 450,
-      fill: "backwards",
-    });
-  }
+function coverBounds(index) {
+  if (!index) return books.map(bounds);
+  const { top, left, width, height } = bounds(wide);
+  return books.map((_, n) => ({ top, left: left + (n * width) / count, width: width / count, height }));
+}
+
+function moveCovers(from, index) {
+  const to = coverBounds(index);
+  books.forEach((_, i) => fly(i, from[i], to[i], Math.abs((count - 1) / 2 - i) * 45, index));
+  (index ? registry : collection).animate([{ opacity: 0 }, { opacity: 1 }], {
+    delay: 305,
+    duration: 450,
+    fill: "backwards",
+  });
 }
 
 // The fragment selects a complete HTML view. Measure the outgoing cover
 // before the browser follows the link and changes :target.
-let origin;
+let origin, shelfOrigin;
+let fromIndex = false;
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (link.matches(".volume")) origin = bounds(link);
+  if (reduced.matches || !sheet) return;
+  if (link.matches(".shelffoot a")) shelfOrigin = coverBounds(location.hash === "#list");
+  else if (link.matches(".volume")) origin = bounds(link);
   else if (active >= 0 && link.hash === "#books") origin = bounds(readers[active].querySelector(".artleaf"));
 });
 
 function show(initial = false) {
+  stopFlight();
   const old = active;
+  const index = location.hash === "#list";
   active = selectedBook();
-  unite(false, false);
+  if (index) stop = playPanorama(wide.querySelector("canvas"), 0, 1, 3960);
+  if (active < 0) fromIndex = index;
+  else {
+    const back = readers[active].querySelector(".all");
+    back.href = fromIndex ? "#list" : "#books";
+    back.textContent = fromIndex ? indexTitle : allApps;
+  }
   document.title = active < 0 ? title : `${readers[active].dataset.name} · ${document.querySelector(".apps").dataset.title} · Meldgrove`;
   paintReader();
   if (!initial) resetView();
+  if (shelfOrigin) moveCovers(shelfOrigin, index);
+  shelfOrigin = null;
   if (origin && innerWidth >= 640) {
     if (active >= 0) fly(active, origin, bounds(readers[active].querySelector(".artleaf")));
     else if (old >= 0) fly(old, origin, bounds(books[old]));
@@ -191,11 +199,10 @@ function show(initial = false) {
 
 books.forEach(hover);
 entries.forEach((entry, i) => (entry.href = books[i].hash));
-join.addEventListener("click", () => unite(wide.hidden, true));
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
-  if (e.key === "Escape") location.hash = "books";
   const selected = selectedBook();
+  if (e.key === "Escape") location.hash = selected >= 0 && fromIndex ? "list" : "books";
   if (selected < 0) return;
   if (e.key === "ArrowRight") location.hash = books[(selected + 1) % count].hash;
   if (e.key === "ArrowLeft") location.hash = books[(selected + count - 1) % count].hash;

@@ -65,11 +65,12 @@ test("long chapters, app introductions and descriptions keep their paragraphs, l
   }
 
   await page.goto("/apps/");
-  await expect(page.locator(".intro p")).toHaveCount(2);
-  await page.locator(".shelffoot a").click();
-  await expect(page.locator(".indexnote p")).toHaveCount(2);
+  await expect(page.locator(".collection .intro p")).toHaveCount(2);
+  await page.locator(".collection .shelffoot a").click();
+  await expect(page.locator("#list .intro p")).toHaveCount(2);
   await expect(page.locator(".summary ol li")).toHaveText(["Ask", "Listen"]);
-  await page.locator(".summary a").click();
+  await page.locator(".listitem[data-book='crm']").click();
+  await page.locator("#crm .description a").click();
   await expect(page).toHaveURL(/\/thesis\/$/);
   for (const view of [".lettercopy", "#read section"]) {
     await expect(page.locator(view + " p")).toHaveCount(2);
