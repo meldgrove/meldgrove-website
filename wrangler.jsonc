@@ -2,6 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "meldgrove-website",
   "previews": {},
+  "build": { "command": "node src/build.js", "watch_dir": ["content", "src", "public"] },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"

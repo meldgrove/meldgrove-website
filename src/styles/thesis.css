@@ -49,7 +49,7 @@
   text-wrap: initial;
   padding-left: 9%;
 }
-.guide h1 i {
+.guide h1 em {
   font-weight: 400;
 }
 .foliohead p {
@@ -297,8 +297,8 @@
   font-size: 3.64cqw;
   line-height: 1.035;
 }
-.guide .foliohead h1 i,
-#read i {
+.guide .foliohead h1 em,
+#read em {
   color: #145d52;
 }
 .guide .lettercopy p {

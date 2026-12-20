@@ -152,7 +152,7 @@ function unite(next, animate) {
   tray.hidden = next;
   wide.hidden = !next;
   join.setAttribute("aria-pressed", String(next));
-  join.querySelector("span").textContent = next ? "Separate books" : "Bring together";
+  join.querySelector("span").textContent = next ? join.dataset.separate : join.dataset.join;
   if (next) stop = playPanorama(wide.querySelector("canvas"), 0, 1, 3960);
   if (animate && !reduced.matches) {
     const to = next ? slices() : books.map(bounds);
@@ -179,7 +179,7 @@ function show(initial = false) {
   const old = active;
   active = selectedBook();
   unite(false, false);
-  document.title = active < 0 ? title : readers[active].dataset.name + " · Apps · Meldgrove";
+  document.title = active < 0 ? title : `${readers[active].dataset.name} · ${document.querySelector(".apps").dataset.title} · Meldgrove`;
   paintReader();
   if (!initial) resetView();
   if (origin && innerWidth >= 640) {
