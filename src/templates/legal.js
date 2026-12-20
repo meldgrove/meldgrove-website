@@ -1,10 +1,10 @@
-import { address, blocks, text } from "../content.js";
+import { address, sections, text } from "../content.js";
 
 export function legal(name) {
-  const prose = blocks(name, /^h1( (h2|p))+$/, "a page title followed by headings or paragraphs");
+  const prose = sections(name, /^h1( body)?( h[2-6]( body)?)*$/, "one page title followed by text or subheadings");
   const email = text("contact", "email");
   return `<article class="prose">
-    ${prose.map(({ tag, html }) => `<${tag}>${html}</${tag}>`).join("\n    ")}
+    ${prose.map(({ tag, html, body }) => `<${tag}>${html}</${tag}>${body}`).join("\n    ")}
     <address>
   ${address()}<br>
   <a href="mailto:${email}">${email}</a>

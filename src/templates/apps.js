@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { blocks, text } from "../content.js";
+import { sections, text } from "../content.js";
 
 const label = (key) => text("apps", key);
 const covers = [
@@ -10,12 +10,12 @@ const covers = [
   { slug: "backup", ink: "#fffae8", paper: "#142438" },
 ];
 const books = covers.map((cover) => {
-  const [name, topic, question, description] = blocks(
+  const [name, topic, question] = sections(
     `apps/${cover.slug}`,
-    /^h1 h2 h3 p$/,
-    "# name, ## topic, ### question and one paragraph",
+    /^h1 h2 h3 body$/,
+    "# name, ## topic, ### question and a description",
   );
-  return { ...cover, name: name.text, topic: topic.text, question: question.html, description: description.html };
+  return { ...cover, name: name.text, topic: topic.text, question: question.html, description: question.body };
 });
 const repo = (book) => "https://github.com/meldgrove/" + book.slug;
 
@@ -48,7 +48,7 @@ function reader(book, i) {
     <div class="artleaf">${cover(book, i)}<canvas aria-hidden="true" width="1248" height="320" class="strip"></canvas></div>
     <div class="record">
       <div class="product">${icon(book, "tile")}${book.name}</div>
-      <h1>${book.question}</h1><p>${book.description}</p>
+      <h1>${book.question}</h1><div class="description">${book.description}</div>
       <a class="source" href="${repo(book)}" target="_blank" rel="noopener">${label("source")} <span aria-hidden="true">↗</span></a>
       <div class="flip">
         <a href="#${previous.slug}">← ${previous.name}</a>
@@ -60,25 +60,26 @@ function reader(book, i) {
 }
 
 function entry(book) {
-  return `<a class="listitem" data-book="${book.slug}" href="${repo(book)}">
-   ${icon(book, "tile")}<b>${book.name}</b>
-   <span><strong class="indextitle">${book.question}</strong><span class="summary">${book.description}</span></span>
+  return `<div class="index-entry">
+   ${icon(book, "tile")}
+   <a class="listitem" data-book="${book.slug}" href="${repo(book)}"><b>${book.name}</b></a>
+   <div><strong class="indextitle">${book.question}</strong><div class="summary">${book.description}</div></div>
    <span aria-hidden="true">→</span>
- </a>`;
+ </div>`;
 }
 
 export function apps() {
-  const [heading, intro, index, note] = blocks(
+  const [heading, index] = sections(
     "apps/index",
-    /^h1 p h2 p$/,
-    "two headings, each followed by one paragraph",
+    /^h1 body h2 body$/,
+    "two headings, each followed by text",
   );
   return `<section class="site apps" data-title="${text("navigation", "apps")}">
    <div class="volumes">
     <div class="collection">
      <div class="shelfintro">
        <h1>${heading.html}</h1>
-       <p>${intro.html}</p>
+       <div class="intro">${heading.body}</div>
      </div>
      <div class="rack">
        <div id="covers" role="group" aria-label="${label("choose")}">${books.map(volume).join("")}</div>
@@ -94,7 +95,7 @@ export function apps() {
     </div>
     <div class="registry" id="list">
       <div class="appbar"><h1>${index.html}</h1><a class="line" href="#books">${label("show")} <span aria-hidden="true">→</span></a></div>
-      <p class="indexnote">${note.html}</p>
+      <div class="indexnote">${index.body}</div>
       <div class="list">${books.map(entry).join("")}</div>
     </div>
     ${books.map(reader).join("")}

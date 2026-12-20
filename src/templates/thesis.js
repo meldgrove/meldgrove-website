@@ -1,4 +1,4 @@
-import { blocks, text } from "../content.js";
+import { sections, text } from "../content.js";
 
 // Sample the same progression from morning to evening as chapters are added or removed.
 const scenes = [
@@ -13,27 +13,26 @@ const scenes = [
 const pad = (n) => String(n).padStart(2, "0");
 const label = (key) => text("thesis", key);
 
-function essaySection({ heading, body }) {
-  const title = heading.tag;
-  return `<section><${title}>${heading.html.replaceAll(" <br>", " ")}</${title}><p>${body}</p></section>`;
+function essaySection({ tag: title, html, body }) {
+  return `<section><${title}>${html.replaceAll(" <br>", " ")}</${title}>${body}</section>`;
 }
 
-function spread({ heading, body }, i, chapters) {
+function spread({ html, body }, i, chapters) {
   const progress = i / Math.max(1, chapters.length - 1);
   const { position, zoom, phase } = scenes[Math.round(progress * (scenes.length - 1))];
   return `<div class="foliohead" id="${i + 1}" data-page="${i + 1}" data-position="${position}" data-zoom="${zoom}" data-phase="${phase}">
     <div><div class="chapter">${text("navigation", "thesis")} &nbsp; / &nbsp; ${pad(i + 1)} of ${pad(chapters.length)}</div>
-    <h1>${heading.html}</h1></div>
-    <div class="lettercopy"><p>${body}</p></div>
+    <h1>${html}</h1></div>
+    <div class="lettercopy">${body}</div>
   </div>`;
 }
 
 export function thesis() {
-  const content = blocks("thesis", /^h1 p( h2 p)*$/, "a title and one paragraph per chapter. Use ## after the first chapter.");
-  const chapters = [];
-  for (let i = 0; i < content.length; i += 2) {
-    chapters.push({ heading: content[i], body: content[i + 1].html });
-  }
+  const chapters = sections(
+    "thesis",
+    /^h1 body( h2 body)*$/,
+    "a title and text for each chapter. Use ## after the first chapter.",
+  );
   const illustrated =
     `<a href="#1" class="line illustrated">${label("illustrated")} <span aria-hidden="true">→</span></a>`;
   return `<section class="site guide">
@@ -46,7 +45,7 @@ export function thesis() {
     <nav class="paging" aria-label="${text("navigation", "thesis")} navigation">
       <a href="#read" class="mode">${label("fullText")}</a>
       <div class="pagecount" role="group" aria-label="${text("navigation", "thesis")} pages">
-        ${chapters.map(({ heading }, i) => `<a href="#${i + 1}" class="pagebtn"${i === 0 ? ' aria-current="page"' : ""} aria-label="Page ${i + 1}, ${heading.text}"></a>`).join("")}
+        ${chapters.map((chapter, i) => `<a href="#${i + 1}" class="pagebtn"${i === 0 ? ' aria-current="page"' : ""} aria-label="Page ${i + 1}, ${chapter.text}"></a>`).join("")}
       </div>
       <div class="turns"><a class="prior" aria-label="${label("previous")}">←</a><a class="advance" href="#2" data-start="${label("start")}" data-next="${label("next")}" data-finish="${label("finish")}">${label("start")} <span aria-hidden="true">→</span></a></div>
     </nav>

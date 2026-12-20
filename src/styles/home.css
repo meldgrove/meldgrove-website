@@ -34,7 +34,7 @@
 .story h2 em {
   color: #ffd988;
 }
-.story p {
+.story > :is(p, ul, ol) {
   font-size: clamp(15px, 1.62cqw, 25px);
   max-width: 26em;
   line-height: 1.47;
@@ -42,7 +42,7 @@
   font-weight: 420;
   letter-spacing: -0.014em;
 }
-.story p + p {
+.story > :is(p, ul, ol) + :is(p, ul, ol) {
   margin-top: 1.05em;
 }
 .story .next {
@@ -60,6 +60,9 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   background: linear-gradient(var(--paper), #f6edd6 50%, #f3d9b2);
+}
+.dawn:has(.deck > :nth-child(2)) {
+  --band: max(160px, 17cqw);
 }
 .opening,
 .dayart {
@@ -178,6 +181,10 @@
   width: min(73%, 43em);
   font-weight: 430;
 }
+.deck > * + * {
+  margin-top: 0.65em;
+  text-wrap: balance;
+}
 .atlas {
   position: relative;
   width: 105%;
@@ -224,6 +231,9 @@
     display: block;
     padding-block: 4.2cqw;
   }
+  .dawn .caption:has(.deck > :nth-child(2)) {
+    padding-block: 2.75cqw;
+  }
   .dawn .deck {
     width: auto;
     font-size: min(2.55cqw, 23px);
@@ -263,7 +273,7 @@
     line-height: 1;
     margin-bottom: 6cqw;
   }
-  .story p {
+  .story > :is(p, ul, ol) {
     font-size: clamp(15px, 4.2cqw, 22px);
     max-width: none;
   }

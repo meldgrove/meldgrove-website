@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import MarkdownIt from "markdown-it";
 import site from "../content/site.json" with { type: "json" };
 
-// Only headings and paragraphs. Keep raw HTML disabled, including in headings.
-const md = new MarkdownIt("zero").enable(["heading", "lheading", "emphasis", "newline", "link", "escape", "entity"]);
+// Keep raw HTML disabled. Let Markdown handle the whole body of each section.
+const md = new MarkdownIt("zero").enable(["heading", "lheading", "list", "emphasis", "newline", "link", "escape", "entity"]);
 const { escapeHtml } = md.utils;
 
 export function text(group, key) {
@@ -22,28 +22,32 @@ export function address() {
   return lines.map(escapeHtml).join("<br>\n  ");
 }
 
-export function blocks(file, pattern, expected) {
+export function sections(file, pattern, expected) {
   const path = `content/${file}.md`;
-  const tokens = md.parse(readFileSync(path, "utf8"), {});
-  const result = [];
-  for (const [i, token] of tokens.entries()) {
-    if (token.type !== "inline") continue;
-    const tag = tokens[i - 1].tag;
-    const plain = md.renderer.renderInlineAsText(token.children, md.options, {}).replaceAll("\n", " ");
-    if (!plain.trim()) throw new Error(`${path}: empty ${tag} on line ${token.map[0] + 1}`);
-    // App entries are themselves links in the index.
-    if ((tag !== "p" || file.startsWith("apps/")) && token.children.some((t) => t.type === "link_open")) {
-      throw new Error(`${path}: links are not supported here (line ${token.map[0] + 1})`);
+  const env = {};
+  const tokens = md.parse(readFileSync(path, "utf8"), env);
+  const headings = tokens.flatMap((token, i) => token.type === "heading_open" && token.level === 0 ? [i] : []);
+  if (headings[0] !== 0) throw new Error(`${path}: start with a page title`);
+
+  const result = headings.map((start, i) => {
+    // Each heading consists of an opening tag, inline content and a closing tag.
+    const { children, map } = tokens[start + 1];
+    const plain = md.renderer.renderInlineAsText(children, md.options, env).replaceAll("\n", " ");
+    if (!plain.trim()) throw new Error(`${path}: empty heading on line ${map[0] + 1}`);
+    if (children.some((t) => t.type === "link_open")) {
+      throw new Error(`${path}: move the link on line ${map[0] + 1} out of the heading and into the text`);
     }
-    const html = md.renderer.renderInline(token.children, md.options, {}).replaceAll("<br>\n", "\n");
-    result.push({
-      tag,
+    const html = md.renderer.renderInline(children, md.options, env).replaceAll("<br>\n", "\n");
+    const body = tokens.slice(start + 3, headings[i + 1]);
+    return {
+      tag: tokens[start].tag,
       text: escapeHtml(plain),
-      html: html.replaceAll("\n", tag === "p" ? " " : " <br>"),
-    });
-  }
-  if (!pattern.test(result.map((block) => block.tag).join(" "))) {
-    throw new Error(`${path}: expected ${expected}`);
-  }
+      html: html.replaceAll("\n", " <br>"),
+      body: md.renderer.render(body, md.options, env).trim(),
+    };
+  });
+
+  const structure = result.map(({ tag, body }) => body ? `${tag} body` : tag).join(" ");
+  if (!pattern.test(structure)) throw new Error(`${path}: expected ${expected}`);
   return result;
 }

@@ -4,12 +4,12 @@
 
 Edit the files in [content/](content/). Save the file, then refresh the local preview.
 
-- [Homepage](content/home.md) has three scenes. Keep one paragraph under the first and last headings. The middle scene can have several.
-- [Thesis](content/thesis.md) uses one heading and one short paragraph per chapter. The same text appears in the illustrated book and the continuous essay.
-- [Apps](content/apps/index.md) has an introduction for the bookshelf and another for the index. Each [app](content/apps/) has one file for both views. Follow [CRM](content/apps/crm.md) for the name (`#`), topic (`##`), question (`###`) and one paragraph. Keep the filename stable so links and artwork stay connected. Adding a new app also requires artwork and an entry in the [cover list](src/templates/apps.js).
-- [Imprint](content/imprint.md) and [Privacy](content/privacy.md) share the contact details in [site.json](content/site.json). That file also holds page titles, search descriptions, navigation, button labels and illustration descriptions. Edit the values and keep the keys.
+- [Homepage](content/home.md) has three scenes. Write the opening, mission and closing under their own headings.
+- [Thesis](content/thesis.md) starts a new chapter at each heading. Chapters grow to fit the text above the illustration. The same text appears in the illustrated book and the continuous essay.
+- [Apps](content/apps/index.md) has an introduction for the bookshelf and another for the index. Each [app](content/apps/) has one file for both views. Follow [CRM](content/apps/crm.md) for the name (`#`), topic (`##`), question (`###`) and description. Keep the filename stable so links and artwork stay connected. Adding a new app also requires artwork and an entry in the [cover list](src/templates/apps.js).
+- [Imprint](content/imprint.md) and [Privacy](content/privacy.md) share the contact details in [site.json](content/site.json). Subheadings from `##` through `######` work on both pages. The JSON file also holds page titles, search descriptions, navigation, button labels and illustration descriptions. Edit the values and keep the keys.
 
-Leave a blank line between paragraphs. Use `*emphasis*` or `**bold**` in prose. Use `[label](https://example.org)` for links in paragraphs outside Apps. HTML is shown as text.
+Write as many paragraphs as needed. Separate them with blank lines. All pages support `*emphasis*`, `**bold**`, bullet lists (`- `), numbered lists (`1. `) and `[links](https://example.org)` in the body. Keep links out of headings. HTML is shown as text.
 
 For a one-line heading, use `#` for the first heading and `##` for later ones. For a heading with deliberate line breaks, underline the first heading with `===` and later ones with `---`. The illustrated view follows those breaks. The essay joins the lines.
 

@@ -173,12 +173,12 @@
 .appbar h1 {
   font: 400 4.47cqw/1 var(--serif);
   letter-spacing: -0.055em;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .shelfintro em {
   color: #145d52;
 }
-.shelfintro p {
+.shelfintro .intro {
   width: 49%;
   font-size: clamp(14px, 1.45cqw, 22px);
   line-height: 1.35;
@@ -257,7 +257,9 @@
 .appbar a {
   font-weight: 550;
 }
-.listitem {
+.index-entry {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto 18% 1fr auto;
   gap: 2.2cqw;
@@ -267,12 +269,26 @@
   font-size: clamp(14px, 1.43cqw, 22px);
   line-height: 1.4;
 }
+/* Let the name link cover the row without nesting links from the description. */
+.listitem {
+  display: block;
+}
+.listitem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.summary a {
+  position: relative;
+  z-index: 1;
+}
 .listitem:hover b,
 .flip a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 .listitem b {
+  display: block;
   font-size: 1.5em;
   letter-spacing: -0.04em;
   font-weight: 550;
@@ -282,7 +298,7 @@
   width: 2.2em;
   flex: none;
 }
-.listitem > span:last-child {
+.index-entry > span:last-child {
   font-size: 1.4em;
 }
 .reader {
@@ -330,7 +346,7 @@
   font: 400 4.4cqw/1.04 var(--serif);
   letter-spacing: -0.046em;
 }
-.record p {
+.record .description {
   font-size: clamp(16px, 1.83cqw, 26px);
   line-height: 1.47;
   letter-spacing: -0.015em;
@@ -390,7 +406,7 @@
     font-size: 8.45cqw;
     margin: 0 0 2.8cqw;
   }
-  .shelfintro p {
+  .shelfintro .intro {
     width: 100%;
     font-size: clamp(14px, 3.9cqw, 19px);
   }
@@ -422,7 +438,7 @@
   .shelffoot svg {
     width: 1.35em;
   }
-  .listitem {
+  .index-entry {
     grid-template-columns: auto 1fr auto;
     gap: 3cqw 4cqw;
     padding: 4cqw 0;
@@ -432,11 +448,11 @@
     align-items: baseline;
     gap: 2.3cqw;
   }
-  .listitem > span:last-child {
+  .index-entry > span:last-child {
     grid-row: 1;
     grid-column: 3;
   }
-  .listitem > span:nth-child(3) {
+  .index-entry > div {
     grid-column: 1/-1;
     font-size: clamp(14px, 4.2cqw, 21px);
   }
@@ -465,7 +481,7 @@
   .record h1 {
     font-size: 8.2cqw;
   }
-  .record p {
+  .record .description {
     font-size: clamp(16px, 4.35cqw, 21px);
   }
   .flip {
@@ -485,7 +501,7 @@
   line-height: 0.98;
   letter-spacing: -0.05em;
 }
-.shelfintro p {
+.shelfintro .intro {
   font-size: clamp(15px, 1.66cqw, 24px);
   line-height: 1.43;
   letter-spacing: -0.016em;
@@ -502,16 +518,15 @@
 .record h1 {
   text-wrap: balance;
 }
-.record p,
-.listitem span {
-  text-wrap: pretty;
+:is(.intro, .indexnote, .description, .summary) > * + * {
+  margin-top: 0.7em;
 }
 @container (max-width:620px) {
   .shelfintro h1 {
     font-size: 9.25cqw;
     margin-bottom: 4cqw;
   }
-  .shelfintro p {
+  .shelfintro .intro {
     font-size: clamp(15px, 4.14cqw, 21px);
   }
   .apps .cover .top {
@@ -526,6 +541,7 @@
 
 .indextitle {
   display: block;
+  text-wrap: pretty;
   color: #193e35;
   font-size: 1.07em;
   font-weight: 595;

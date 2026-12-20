@@ -167,8 +167,18 @@ body:is([data-page="apps"], [data-page="thesis"]) #mount {
   font-weight: 565;
   text-wrap: balance;
 }
-.site p {
+:where(.site) :is(p, li) {
   text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+:where(.site) :is(ul, ol) {
+  margin-block: 0;
+  padding-inline-start: 1.4em;
+}
+.site :is(p, li) a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 .surface {
   position: absolute;

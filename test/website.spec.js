@@ -109,7 +109,7 @@ for (const width of [390, 1100]) {
         "href",
         "https://github.com/meldgrove/" + slug,
       );
-      await expect(page.locator(".record:visible p")).toHaveText(
+      await expect(page.locator(".record:visible .description")).toHaveText(
         await page.locator(".summary").nth(i).textContent(),
       );
       await page.keyboard.press("ArrowRight");
@@ -197,26 +197,47 @@ test("shared header, footer and legal contacts on all routes", async ({ page }) 
   }
 });
 
-test("homepage scenes span the screen and the opening fits up to 1080px tall", async ({ page }) => {
+const homeSizes = [
+  [390, 844],
+  [768, 1024],
+  [1080, 1920],
+  [1280, 800],
+  [1920, 1080],
+  [2560, 1080],
+  [2560, 1440],
+  [3440, 1440],
+  [3840, 2160],
+];
+
+test("homepage scenes span the screen and leave room for the full caption", async ({ page }) => {
   await page.goto("/");
-  for (const [width, height] of [
-    [390, 844],
-    [768, 1024],
-    [1080, 1920],
-    [1280, 800],
-    [1920, 1080],
-    [2560, 1080],
-    [2560, 1440],
-    [3440, 1440],
-    [3840, 2160],
-  ]) {
+  for (const [width, height] of homeSizes) {
     await page.setViewportSize({ width, height });
     const hero = await page.locator(".dawn").boundingBox();
-    expect(Math.round(hero.y + hero.height)).toBe(Math.min(height, 1080));
+    const art = await page.locator(".dayart").boundingBox();
+    const caption = await page.locator(".dawn .caption").boundingBox();
+    expect(Math.round(hero.y + hero.height)).toBeGreaterThanOrEqual(Math.min(height, 1080));
+    // The caption covers the one-pixel seam at the bottom of the illustration.
+    expect(caption.y).toBeGreaterThanOrEqual(art.y + art.height - 1);
+    expect(caption.y + caption.height).toBeCloseTo(hero.y + hero.height, 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     for (const scene of [".dawn", ".ambition", ".lights"]) {
       expect(await page.locator(scene).boundingBox()).toMatchObject({ width, x: 0 });
     }
+  }
+});
+
+test("a short opening fits the first screen up to 1080px tall", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".dawn .deck").evaluate((deck) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = "We build open-source software for mission-driven organizations.";
+    deck.replaceChildren(paragraph);
+  });
+  for (const [width, height] of homeSizes) {
+    await page.setViewportSize({ width, height });
+    const hero = await page.locator(".dawn").boundingBox();
+    expect(Math.round(hero.y + hero.height)).toBe(Math.min(height, 1080));
   }
 });
 
