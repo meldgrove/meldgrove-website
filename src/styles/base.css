@@ -10,7 +10,6 @@
   --paper: #f8f6ee;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --serif: Georgia, "Iowan Old Style", Charter, "Times New Roman", serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --ease: cubic-bezier(0.17, 0.75, 0.22, 1);
   /* Keep the same 5% inset once the page stops growing. */
   --page-width: 1360px;

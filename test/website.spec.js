@@ -5,7 +5,6 @@ import site from "../content/site.json" with { type: "json" };
 
 const md = new MarkdownIt();
 const chapters = md.parse(readFileSync("content/thesis.md", "utf8"), {}).filter((t) => t.type === "heading_open");
-const pageTotal = String(chapters.length).padStart(2, "0");
 const slugs = ["hub", "crm", "helpdesk", "iam", "backup"];
 
 async function painted(canvas) {
@@ -63,25 +62,27 @@ for (const width of [390, 1100]) {
     await page.locator(".story .next").click();
     await expect(page.locator("header img")).toHaveAttribute("src", "/brand/meldgrove-logo.svg");
     await painted(page.locator("#vista"));
+    const spread = page.locator(".foliohead:visible");
     if (chapters.length >= 3) {
       await page.locator(".advance").click();
-      await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
+      await expect(spread).toHaveId("2");
       await page.keyboard.press("ArrowRight");
-      await expect(page.locator(".chapter:visible")).toContainText(`03 of ${pageTotal}`);
+      await expect(spread).toHaveId("3");
       await page.goBack();
-      await expect(page.locator(".chapter:visible")).toContainText(`02 of ${pageTotal}`);
+      await expect(spread).toHaveId("2");
     }
     await page.locator(".paging .mode").click();
     await page.reload();
     await expect(page.locator("#read h1")).toHaveText(await page.locator(".foliohead h1").first().textContent());
     await expect(page.locator("#read h2")).toHaveCount(chapters.length - 1);
-    await page.locator(".readnav a").click();
+    await expect(page.locator(".readnav")).toHaveText(site.navigation.thesis);
+    await page.locator(".letterbottom .illustrated").click();
+    await expect(spread).toHaveId("1");
     const plain = (s) => s.replace(/\s+/g, " ").trim();
     for (let i = 0; i < chapters.length; i++) {
       await page.locator(".pagebtn").nth(i).click();
       await expect(page.locator(".pagebtn").nth(i)).toHaveAttribute("aria-current", "page");
-      const text = await page.locator(".foliohead:visible h1,.foliohead:visible .lettercopy").allInnerTexts();
-      expect(plain(text.join(" "))).toBe(
+      expect(plain(await spread.innerText())).toBe(
         plain(
           await page
             .locator("#read section")
