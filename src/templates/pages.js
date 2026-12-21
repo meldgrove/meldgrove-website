@@ -46,7 +46,7 @@ function page(name, content) {
     ${homeLink}
     <nav aria-label="Footer">
       ${links(["imprint", "privacy"])}
-      <a href="https://github.com/meldgrove" rel="noopener" target="_blank">${text("navigation", "github")} <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/meldgrove" rel="noopener" target="_blank">${text("navigation", "github")}</a>
     </nav>
   </footer>
   ${interactive ? `<script type="module" async src="/scripts/${name}.js"></script>` : ""}

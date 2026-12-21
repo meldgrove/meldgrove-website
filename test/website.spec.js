@@ -233,7 +233,7 @@ test("shared header, footer and legal contacts on all routes", async ({ page }) 
   for (const path of ["/", "/thesis/", "/apps/", "/privacy/", "/imprint/", "/missing/"]) {
     await page.goto(path);
     await expect(page.locator("header nav a")).toHaveText([navigation.thesis, navigation.apps]);
-    await expect(page.locator("footer nav a")).toHaveText([navigation.imprint, navigation.privacy, `${navigation.github} ↗`]);
+    await expect(page.locator("footer nav a")).toHaveText([navigation.imprint, navigation.privacy, navigation.github]);
     await expect(page.locator("header .word")).toHaveAttribute("href", "/");
     await expect(page.locator("footer .word")).toHaveAttribute("href", "/");
   }
