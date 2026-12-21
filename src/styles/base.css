@@ -121,9 +121,6 @@ svg {
     gap: 3.4vw;
     font-size: clamp(13px, 3.55vw, 16px);
   }
-  .colophon nav a {
-    gap: 0.22em;
-  }
 }
 @media (max-width: 359px) {
   .colophon {
