@@ -12,6 +12,6 @@
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "markdown-it": "15.1.1",
-    "wrangler": "4.175.0"
+    "wrangler": "4.176.0"
   }
 }
